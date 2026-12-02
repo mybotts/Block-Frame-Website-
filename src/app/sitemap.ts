@@ -5,6 +5,11 @@ import { samplePosts } from "@/lib/data";
 import { services } from "@/lib/data";
 import { marketplaceProducts } from "@/lib/data";
 
+// Generated on demand, not at build time. Without this, Next.js freezes
+// the sitemap at the last deploy and posts published after that never
+// appear in it.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.blockframe.cloud";
 
