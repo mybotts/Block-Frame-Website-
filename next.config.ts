@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
         destination: "/marketplace/products",
         permanent: true,
       },
+      // Genome post retitled in Notion: old slug now points to the new one.
+      {
+        source: "/blog/why-ai-struggles-with-the-human-genomes-messy-reality",
+        destination: "/blog/why-ai-still-fails-on-real-genomes-after-alphafold",
+        permanent: true,
+      },
     ];
   },
   images: {
