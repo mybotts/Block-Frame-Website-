@@ -1,75 +1,32 @@
-# 🧠 BlockFrame Cloud | Operational Protocol
+# BlockFrame Labs Website — Agent Instructions
 
-**Project Signature**: [v2.4.1] - High-Performance AI Engineering Site
+**Canonical Reference:** Read [BLOCKFRAME_LABS_COMPANY_REFERENCE.md](./BLOCKFRAME_LABS_COMPANY_REFERENCE.md) first for the complete company overview, brand voice, design tokens, Notion CMS architecture, API routes, and product catalog.
 
----
+## Quick Workspace Orientation
+- **This Repository (`D:\BlockFrame\website`):** Next.js 16.2.1 (App Router + Turbopack), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Notion CMS (`@notionhq/client`).
+- **GitHub Remote:** `https://github.com/mybotts/Block-Frame-Website-.git` (`origin/main` auto-deploys live to `https://www.blockframe.cloud` via Vercel behind Cloudflare).
+- **Related Laptop Folders:**
+  - `D:\BlockFrame\` — Brand assets (`Logo/`, `BlockFrame Labs Brandbook.pdf`)
+  - `D:\Codex\Blockframe-Labs-Production\README_START_HERE.md` — HyperFrames video production workflows & assets
+- **Google Drive Shared Knowledge:** Folder `BlockFrame Labs Knowledge` holds the synced overview for cloud agents (Muse, Clawdbot, etc.).
 
-## 🏗️ Technical Architecture
-- **Framework**: Next.js 14+ (App Router)
-- **Engine**: Turbopack
-- **Motion Logic**: Framer Motion (Inertial Scrolling, Magnetic Cursor, Liquid Transitions)
-- **Data Ingestion**: Programmatic Google Form Submission (Zero-Refresh Bridge)
-- **Domain**: [blockframe.cloud](http://blockframe.cloud)
-
----
-
-## 🗞️ Blog Integration (For Agents)
-
-The website uses a **Data-Driven Static Injection** model for maximum speed and security. As the site grows, your agents can post news and guides by following these steps:
-
-### 1. Data Modification Point
-All content is centralized in: `src/lib/data.ts`
-
-### 2. Posting a New Blog/Guide
-To "post" an update, agents must append a new object to the `samplePosts` array in that file.
-
-**Required Object Structure**:
-```typescript
-{
-  id: "unique-hash-uuid",
-  title: "Aether Grid: The Next Evolution of Swarm Intelligence",
-  category: "AI News", // Use "AI News" or "Guides"
-  categorySlug: "ai-news", // Use "ai-news" or "guides"
-  excerpt: "Brief description of the breakthrough or technical walk-through...",
-  content: "Full markdown-supported content...",
-  date: "2026-03-23T21:00:00Z",
-  status: "approved" // Crucial: must be 'approved' to show on public site
-}
+## Commands
+```bash
+npm run dev -- -p 3101          # Local dev server on port 3101
+npx eslint <files-you-edited>     # Check your changed files cleanly (repo-wide `npm run lint` has pre-existing legacy errors)
+npm run build                     # Production TypeScript + Next.js build verification (required before commit/push)
 ```
 
-### 3. Activating the Feed
-When the first real post is published, agents should:
-1. Update `src/app/ai-news/page.tsx` and `src/app/guides/page.tsx`.
-2. Replace the **"Coming Soon"** specialized components with the **`<BlogFeed />`** or **`<Guides />`** components (which were archived when the site went to stealth mode).
+- **Local Env Note:** `npm run build` succeeds even without `.env.local` (blog queries safely fall back when `NOTION_POSTS_DB_ID` is absent locally). If an agent needs live Notion posts during `npm run dev`, create a local `.env.local` (which is gitignored via `.env*`).
 
----
+- **Windows Git Note:** Local `.git/config` uses `http.sslbackend = openssl` to avoid Windows Schannel stalls during `git fetch`/`pull`/`push`. Keep this setting intact.
+- **No Secrets in Repo or Drive:** Never commit `.env*` files, Notion tokens, API keys, or SSH credentials. Environment variables live on Vercel and the VPS `.env.local` only.
 
-## 📮 Contact Connectivity
-
-The contact form is **server-side processed** via a Next.js API route.
-- **Target**: `POST /api/leads` → creates a page in the Notion "Leads" database
-- **DB ID**: `NOTION_LEADS_DB_ID` env var
-- **Fields captured**: Name, Email, Workspace, Project description
-- **Auto-set**: Date (today), Source = "Website", Status = "New"
-- **Spam protection**: Honeypot field (`_hp`) checked server-side + email validation
-- **Agent Action**: Leads appear instantly in the Notion "Leads" database for pipeline management
-
----
-
-## 🚀 VPS Maintenance & Deployment
-
-1. **Local Dev**: `npm run dev -- -p 3101`
-2. **Build**: `npm run build`
-3. **Synchronization**: `git push origin main`
-
-The site is designed for zero-latency. Do not add heavy external scripts that might break the **SmoothScroller** momentum. All motion logic is calculated based on the `window` viewport.
-
----
-
-### 🚨 Operational Guardrails
-- **Performance**: Keep large images in `public/images/`.
-- **Motion**: Never use `z-index` higher than 100 on content, as the Global Loader sits at `z-100`.
-- **Branding**: The LBC logo is stored in `/public/images/logo.png`.
-
-**Status: DEPLOYED**
-**Domain: blockframe.cloud**
+## Operational Boundaries (Important)
+1. **You CAN:** Read the codebase and local BlockFrame folders, write/edit code, run `npm run lint` and `npm run build`, commit cleanly, and push to `origin main` (which auto-deploys via Vercel) when completing a requested change.
+2. **ASK Sergeo BEFORE:** Touching the VPS server (`76.13.255.164`), restarting VPS services, modifying `.env*` files, deleting files/databases, or incurring paid API/media costs.
+3. **Design & Copy Rules:**
+   - Default Dark Mode (`#06070a` background, `#00b3bf` / `#00d4e0` accent tokens in `src/app/globals.css`), also keep Light Mode (`.light`) clean.
+   - Keep loader/overlay `z-index` layering safe (`body::after` grain is `z-[9998]`; nav is `z-50`).
+   - Brand copy: Say **"AI systems and services"** rather than "AI agents" in public copy, and **do not use em dashes** (`—`) in prose.
+4. **Keep Knowledge Synced:** Whenever you ship significant changes (new routes, services, products, credentials, analytics, CMS behavior), update `BLOCKFRAME_LABS_COMPANY_REFERENCE.md` in the same commit and remind Sergeo (or update Google Drive `BlockFrame Labs Knowledge` if Drive CLI access is available and approved) so cloud agents stay aligned.

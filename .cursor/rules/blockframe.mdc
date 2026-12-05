@@ -1,0 +1,10 @@
+---
+description: BlockFrame Labs company knowledge, website architecture, and coding boundaries
+alwaysApply: true
+---
+
+Before editing BlockFrame Labs files, read `AGENTS.md` and `BLOCKFRAME_LABS_COMPANY_REFERENCE.md` in `D:\BlockFrame\website\`.
+- Website code lives in `D:\BlockFrame\website` (`https://github.com/mybotts/Block-Frame-Website-`).
+- Brand files live in `D:\BlockFrame` (`Logo/`, `BlockFrame Labs Brandbook.pdf`).
+- Run `npx eslint <edited-files>` and `npm run build` inside `D:\BlockFrame\website` before committing/pushing to `origin main`.
+- Ask Sergeo before accessing the VPS (`76.13.255.164`) or modifying `.env*` secrets. Never store secrets in Git or Google Drive.
