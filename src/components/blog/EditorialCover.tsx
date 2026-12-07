@@ -133,7 +133,7 @@ export default function EditorialCover({ featured, briefings }: Props) {
                       })}
                     </time>
                     <span className="group-hover:text-primary-light font-medium transition-colors">
-                      {minutes}m read →
+                      {minutes} min read →
                     </span>
                   </div>
                 </Link>

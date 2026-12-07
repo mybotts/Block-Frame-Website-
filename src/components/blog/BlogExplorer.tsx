@@ -150,7 +150,7 @@ function InlineNewsletterCard() {
   }
 
   return (
-    <div className="md:col-span-2 rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card-bg to-card-bg p-5 sm:p-7 relative overflow-hidden my-2">
+    <div className="lg:hidden md:col-span-2 rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card-bg to-card-bg p-5 sm:p-7 relative overflow-hidden my-2">
       <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-primary/15 blur-2xl pointer-events-none" />
       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
         <div className="max-w-xl">

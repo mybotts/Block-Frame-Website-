@@ -55,7 +55,7 @@ export default function PostCard({ post, variant = "default" }: { post: BlogPost
             {new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
           </time>
           <span aria-hidden="true">•</span>
-          <span>{minutes}m read</span>
+          <span>{minutes} min read</span>
         </div>
       </Link>
     );
@@ -86,7 +86,7 @@ export default function PostCard({ post, variant = "default" }: { post: BlogPost
               })}
             </time>
             <span aria-hidden="true" className="mx-1.5">•</span>
-            <span>{minutes}m read</span>
+            <span>{minutes} min read</span>
           </div>
         </div>
         {thumbnail && (

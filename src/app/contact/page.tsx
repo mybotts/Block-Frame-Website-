@@ -31,7 +31,7 @@ export default function ContactPage() {
             </Reveal>
             <SplitText
               as="h1"
-              text="Questions, and a quote."
+              text="Questions and a quote."
               className="mt-4 text-5xl font-extrabold tracking-tight text-text-primary md:text-6xl"
             />
             <Reveal as="p" className="mt-6 text-lg leading-8 text-text-secondary">

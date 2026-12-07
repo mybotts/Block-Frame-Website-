@@ -54,7 +54,7 @@ export default function Footer() {
           <div className="max-w-xl">
             <p className="vf-kicker">Next step</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-text-primary md:text-5xl">
-              Tell us what needs cutting.
+              Ready to start?
             </h2>
             <a
               href="mailto:contact@blockframe.cloud"

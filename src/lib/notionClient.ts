@@ -10,12 +10,19 @@ export function isNotionHostedImage(url: string): boolean {
   return /prod-files-secure\.(s3|us-west-2)|prod-files\.secure\.notion\.static\.com|notion-static\.com|s3\.us-west-2\.amazonaws\.com|amazonaws\.com/.test(url);
 }
 
+// Our own public/ files are sometimes stored as raw GitHub links. The site
+// already serves them, so map them to the local path: one less external host
+// that can fail and leave an empty frame where the image should be.
+const OWN_RAW_URL = /^https:\/\/raw\.githubusercontent\.com\/mybotts\/Block-Frame-Website-\/[^/]+\/public\/(.+)$/;
+
 // Rewrite Notion-hosted image URLs to go through our proxy (which caches them long-term)
 export function rewriteImageUrl(url: string): string {
   if (isNotionHostedImage(url)) {
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.blockframe.cloud';
     return `${baseUrl}/api/image-proxy?url=${encodeURIComponent(url)}`;
   }
+  const own = OWN_RAW_URL.exec(url);
+  if (own) return `/${own[1]}`;
   return url;
 }
 
@@ -50,13 +57,20 @@ export function parseBlocks(raw: string): Block[] {
   try {
     const parsed = JSON.parse(raw)
     if (Array.isArray(parsed)) {
-      blocks = parsed.map((b: any, idx: number) => ({
-        id: b.id || generateBlockId(),
-        type: b.type || 'text',
-        content: b.content || '',
-        order: b.order ?? idx,
-        language: b.language,
-      }))
+      blocks = parsed.map((b: any, idx: number) => {
+        const type = b.type || 'text'
+        const rawContent = b.content || ''
+        // Stored blocks can hold expiring Notion URLs or raw GitHub links to our
+        // own public/ files, so they get the same rewrite child blocks get.
+        const content = type === 'image' || type === 'video' ? rewriteImageUrl(rawContent) : rawContent
+        return {
+          id: b.id || generateBlockId(),
+          type,
+          content,
+          order: b.order ?? idx,
+          language: b.language,
+        }
+      })
       return blocks
     }
   } catch (e) {

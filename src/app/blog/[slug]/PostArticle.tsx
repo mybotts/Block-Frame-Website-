@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
 import PremiumBackground from "@/components/PremiumBackground";
 import BlockRenderer from "@/components/BlockRenderer";
 import ThumbnailPlayer from "@/components/ThumbnailPlayer";
@@ -410,6 +411,7 @@ export default function PostArticle({
           </ErrorBoundary>
         </div>
       </main>
+      <Footer />
       <ScrollToTop />
     </>
   );
