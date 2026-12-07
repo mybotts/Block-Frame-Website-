@@ -41,7 +41,7 @@ export default function FeaturedHero({ post }: { post: BlogPost }) {
             />
           ) : (
             <div className="blog-hero-img blog-hero-fallback" aria-hidden="true">
-              <span className="font-mono text-xs tracking-[0.3em] text-[#849495]">
+              <span className="text-xs tracking-[0.3em] text-text-muted">
                 {(post.category || "BLOG").toUpperCase()}
               </span>
             </div>

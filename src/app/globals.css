@@ -1,24 +1,21 @@
 @import "tailwindcss";
+/* Video-first front door pass: warm accent, upright copy, stage fallback, wide tile backdrop. */
 
-@theme {
-  --color-primary: #00b3bf;
-  --color-primary-light: #00d4e0;
-  --color-primary-dark: #008a94;
-  --color-accent: #00b3bf;
-  --font-serif: var(--font-lora);
-  --font-sans: var(--font-inter);
-}
-
-/* ============================================
-   DARK THEME (default)
-   ============================================ */
-:root, .dark {
+/* Theme tokens. They live in @theme so Tailwind generates the matching
+   utilities (text-text-muted, bg-surface, border-border, and so on).
+   `static` keeps every token in the output because the hand-written CSS
+   below reads them with var(). The light theme overrides them further down. */
+@theme static {
+  --color-primary: #f0a44a;
+  --color-primary-light: #f7bd6e;
+  --color-primary-dark: #c98230;
+  --color-accent: #f0a44a;
   --color-background: #06070a;
   --color-surface: #0d1117;
   --color-surface-light: #151b23;
   --color-text-primary: #ffffff;
   --color-text-secondary: #a1a1aa;
-  --color-text-muted: #626872;
+  --color-text-muted: #7c828c;
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-hover: rgba(255, 255, 255, 0.15);
   --color-card-bg: #11161d;
@@ -27,18 +24,24 @@
   --color-card-border-hover: rgba(255, 255, 255, 0.1);
   --color-input-bg: rgba(255, 255, 255, 0.04);
   --color-input-border: rgba(255, 255, 255, 0.1);
-  --color-input-focus: rgba(0, 179, 191, 0.4);
+  --color-input-focus: rgba(240, 164, 74, 0.4);
   --color-overlay: rgba(0, 0, 0, 0.7);
   --color-nav-bg: rgba(6, 7, 10, 0.88);
   --color-code-bg: #0d0d12;
   --color-glow: rgba(255, 255, 255, 0.015);
   --color-glow-secondary: rgba(255, 255, 255, 0.005);
+  --font-serif: var(--font-lora);
+  --font-sans: var(--font-inter);
 }
 
 /* ============================================
    LIGHT THEME
    ============================================ */
 .light {
+  --color-primary: #b06a10;
+  --color-primary-light: #8a4f06;
+  --color-primary-dark: #6e3d04;
+  --color-accent: #b06a10;
   --color-background: #f5f6f8;
   --color-surface: #ffffff;
   --color-surface-light: #ebedf0;
@@ -53,7 +56,7 @@
   --color-card-border-hover: rgba(0, 0, 0, 0.14);
   --color-input-bg: #f0f1f3;
   --color-input-border: rgba(0, 0, 0, 0.1);
-  --color-input-focus: rgba(0, 179, 191, 0.3);
+  --color-input-focus: rgba(240, 164, 74, 0.3);
   --color-overlay: rgba(255, 255, 255, 0.7);
   --color-nav-bg: rgba(245, 246, 248, 0.92);
   --color-code-bg: #1a1f28;
@@ -63,7 +66,7 @@
 
 @layer base {
   html {
-    font-family: var(--font-lora), Georgia, "Times New Roman", serif;
+    font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
   html, body {
@@ -189,6 +192,11 @@
   color: var(--color-text-primary);
 }
 
+/* Editorial serif accent. Inter stays the default everywhere else. */
+.font-editorial {
+  font-family: var(--font-lora), Georgia, "Times New Roman", serif;
+}
+
 .section-kicker {
   color: var(--color-primary);
   font-size: 0.76rem;
@@ -310,8 +318,8 @@
   line-height: 1.6;
 }
 
-/* Italic descriptive text in cards and sections */
-article p, .content-area p, .service-description, .process-description {
+/* Italic only where the voice calls for it. Body copy stays upright. */
+.service-description, .process-description {
   font-style: italic;
 }
 
@@ -395,166 +403,249 @@ article p, .content-area p, .service-description, .process-description {
 }
 
 /* ============================================
-   NOIR HOME — Design 2 ("Engineering Practical Intelligence")
-   Scoped to .noir-home so the rest of the site keeps its theme.
-   Plain CSS, NOT inside @layer (Tailwind v4 strips custom classes from layers).
+   VIDEO-FIRST FRONT DOOR
+   Homepage, /work and the quote form.
+   Theme variables only, so dark and light both work.
    ============================================ */
 
-.noir-home {
-  background-color: #050505;
-  color: #e3e2e2;
-  font-family: var(--font-inter), system-ui, sans-serif;
-}
-
-/* Pin the noir palette for child components (Navigation, Services, Footer)
-   that read theme custom properties. Prevents light-mode toggle from
-   washing out the permanently-dark homepage. */
-.noir-home {
-  --color-background: #050505;
-  --color-surface: rgba(255, 255, 255, 0.02);
-  --color-surface-light: #14171a;
-  --color-card-bg: #101214;
-  --color-card-bg-hover: #16191c;
-  --color-card-border: rgba(255, 255, 255, 0.1);
-  --color-card-border-hover: rgba(0, 240, 255, 0.35);
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(0, 240, 255, 0.3);
-  --color-text-primary: #f2f4f5;
-  --color-text-secondary: #b9cacb;
-  --color-text-muted: #849495;
-  --color-input-bg: #101214;
-  --color-input-border: rgba(255, 255, 255, 0.12);
-  --color-input-focus: rgba(0, 240, 255, 0.35);
-  --color-accent: #00f0ff;
-  --color-accent-light: #7df4ff;
-  --color-primary-light: #00dbe9;
-}
-
-.noir-home ::selection {
-  background: #00f0ff;
-  color: #050505;
-}
-
-.noir-panel {
-  position: relative;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-}
-
-.noir-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.noir-glow {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-}
-
-.noir-text-gradient {
-  background: linear-gradient(to right, #ffffff, #849495);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.noir-card-hover {
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-}
-.noir-card-hover:hover {
-  border-color: rgba(0, 240, 255, 0.45);
-  box-shadow: 0 0 28px rgba(0, 240, 255, 0.14);
-}
-
-.noir-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.25rem;
-  padding: 0 2rem;
-  background: #00f0ff;
-  color: #050505;
-  font-weight: 700;
-  font-size: 0.875rem;
-  letter-spacing: 0.05em;
-  border-radius: 9999px;
-  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
-}
-.noir-btn-primary:hover {
-  transform: scale(1.02);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
-}
-
-.noir-btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.25rem;
-  padding: 0 2rem;
-  border: 1px solid rgba(0, 240, 255, 0.6);
-  color: #00f0ff;
-  background: transparent;
-  font-weight: 600;
-  font-size: 0.875rem;
-  letter-spacing: 0.05em;
-  border-radius: 9999px;
-  transition: background 0.25s ease;
-}
-.noir-btn-outline:hover {
-  background: rgba(0, 240, 255, 0.08);
-}
-
-.noir-hud {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(0, 240, 255, 0.55);
-}
-
-.noir-kicker {
+.vf-kicker {
   font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* The hero label: a plain studio line with a warm tally light. */
+.vf-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(0, 240, 255, 0.75);
+  color: var(--color-text-secondary);
+}
+.vf-hero-label::before {
+  content: "";
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(240, 164, 74, 0.16);
 }
 
-.noir-input {
+.vf-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.vf-card:hover {
+  border-color: var(--color-card-border-hover);
+  box-shadow: 0 20px 44px -28px rgba(0, 0, 0, 0.7);
+}
+
+.vf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  background: var(--color-primary);
+  color: #1a0f02;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.vf-btn:hover {
+  background: var(--color-primary-light);
+}
+.vf-btn:focus-visible,
+.vf-btn-ghost:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+.vf-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--color-border-hover);
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.vf-btn-ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-light);
+}
+
+.vf-input {
   width: 100%;
-  background: #101214;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #e3e2e2;
-  padding: 0.9rem 1.1rem;
-  outline: none;
-  border-radius: 4px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-input-border);
+  color: var(--color-text-primary);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
   font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.noir-input::placeholder {
-  color: #6b7280;
+.vf-input::placeholder {
+  color: var(--color-text-muted);
 }
-.noir-input:focus {
-  border-color: #00f0ff;
-  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.35), 0 0 16px rgba(0, 240, 255, 0.12);
+.vf-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-input-focus);
+}
+
+.vf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-hover);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.vf-chip[data-kind="spec"] {
+  border-color: var(--color-primary);
+  color: var(--color-primary-light);
+}
+
+.vf-video {
+  display: block;
+  width: 100%;
+  background: #000;
+}
+
+/* 3D stage and pointer tilt */
+.stage3d {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--color-card-border);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(240, 164, 74, 0.13), transparent 62%),
+    var(--color-card-bg);
+}
+.stage3d-fallback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.stage3d-backdrop {
+  position: absolute;
+  inset: -8%;
+  background-position: center;
+  background-size: cover;
+  filter: blur(38px) saturate(1.15);
+  opacity: 0.45;
+}
+.stage3d-fallback-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.stage3d canvas {
+  position: absolute;
+  inset: 0;
+}
+.stage3d {
+  touch-action: pan-y;
+}
+.stage3d-hint {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  pointer-events: none;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(6, 7, 10, 0.62);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e3e8ea;
+}
+
+/* Scrolling ticker band */
+.ticker {
+  overflow: hidden;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+.ticker-item {
+  padding: 1.1rem 1.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+.ticker-item + .ticker-item {
+  border-left: 1px solid var(--color-border);
+}
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+
+.display-heading {
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .noir-card-hover,
-  .noir-btn-primary {
-    transition: none;
+  .ticker-track {
+    animation: none;
   }
-  .noir-btn-primary:hover {
-    transform: none;
+}
+
+.tilt-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.tilt-card.is-active {
+  transition: transform 0.12s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-card,
+  .vf-btn,
+  .vf-btn-ghost {
+    transition: none;
   }
 }
 
@@ -657,7 +748,7 @@ article p, .content-area p, .service-description, .process-description {
 .blog-pill.is-active {
   border-color: var(--color-primary);
   color: var(--color-primary-light);
-  background: rgba(0, 179, 191, 0.08);
+  background: rgba(240, 164, 74, 0.08);
 }
 .blog-pill-count {
   font-size: 0.68rem;
@@ -696,13 +787,13 @@ article p, .content-area p, .service-description, .process-description {
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--color-primary-light);
-  background: rgba(0, 179, 191, 0.08);
+  background: rgba(240, 164, 74, 0.08);
   border: 1px solid var(--color-primary);
   border-radius: 2px;
   transition: background 0.15s ease;
 }
 .blog-chip:hover {
-  background: rgba(0, 179, 191, 0.16);
+  background: rgba(240, 164, 74, 0.16);
 }
 
 /* ---- Popular list ---- */
@@ -805,7 +896,7 @@ article p, .content-area p, .service-description, .process-description {
 }
 .blog-view-toggle button.is-active {
   color: var(--color-primary-light);
-  background: rgba(0, 179, 191, 0.08);
+  background: rgba(240, 164, 74, 0.08);
 }
 
 /* ---- Mobile toolbar (mirrors search + pills under lg) ---- */
@@ -878,7 +969,7 @@ article p, .content-area p, .service-description, .process-description {
   border-radius: 2px;
   border: 1px solid var(--color-primary);
   color: var(--color-primary-light);
-  background: rgba(0, 179, 191, 0.08);
+  background: rgba(240, 164, 74, 0.08);
 }
 .freshness-badge[data-state="updated"] {
   border-color: var(--color-border-hover);
@@ -1008,4 +1099,311 @@ article p, .content-area p, .service-description, .process-description {
   white-space: nowrap !important;
   border-width: 0 !important;
 }
+
+/* The stage hint fades out after the first drag. */
+.stage3d-hint {
+  transition: opacity 0.4s ease;
+}
+
+.stage3d-hint.is-hidden {
+  opacity: 0;
+}
+
+/* ============================================
+   TOP BAR
+   Shrinks as a whole once the page scrolls:
+   every control gets smaller; nothing is hidden.
+   ============================================ */
+
+.nav-inner {
+  transition: height 0.25s ease;
+}
+
+.nav-logo,
+.nav-brand-text,
+.nav-links,
+.nav-theme,
+.nav-menu {
+  transition:
+    height 0.25s ease,
+    width 0.25s ease,
+    font-size 0.25s ease,
+    gap 0.25s ease;
+}
+
+.nav-link {
+  transition: color 0.2s ease, font-size 0.25s ease;
+}
+
+.site-nav.is-scrolled .nav-inner {
+  height: 3.75rem;
+}
+
+.site-nav.is-scrolled .nav-logo {
+  height: 2rem;
+  width: 2rem;
+}
+
+.site-nav.is-scrolled .nav-brand-text {
+  font-size: 0.875rem;
+}
+
+.site-nav.is-scrolled .nav-links {
+  gap: 1.5rem;
+}
+
+.site-nav.is-scrolled .nav-link {
+  font-size: 0.74rem;
+}
+
+.site-nav.is-scrolled .nav-menu {
+  height: 2.25rem;
+  width: 2.25rem;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.45rem;
+  height: 2px;
+  background: var(--color-primary-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link.is-active {
+  color: var(--color-primary-light);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-inner,
+  .nav-logo,
+  .nav-brand-text,
+  .nav-links,
+  .nav-link,
+  .nav-theme,
+  .nav-menu,
+  .nav-link::after {
+    transition: none;
+  }
+}
+
+
+/* ============================================
+   WORK TILES
+   The video is the card: no player chrome, no
+   text block underneath. Plays muted on hover,
+   opens a full player on click.
+   ============================================ */
+
+.work-tile {
+  position: relative;
+}
+
+.work-tile-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--color-card-border);
+  background: #000;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.work-tile-open:hover {
+  border-color: var(--color-card-border-hover);
+}
+
+.work-tile-open:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+.work-tile-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+/* A horizontal master keeps its full frame inside the tile instead of being
+   cropped, over a blurred still of itself so the tile is never a black block. */
+.work-tile-backdrop {
+  position: absolute;
+  inset: -8%;
+  background-position: center;
+  background-size: cover;
+  filter: blur(30px) saturate(1.1);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.work-tile-video.is-wide {
+  position: relative;
+  object-fit: contain;
+  background: transparent;
+}
+
+.work-tile-shade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.work-tile-badge {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(6, 7, 10, 0.72);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f2f4f5;
+  pointer-events: none;
+}
+
+.work-tile-badge[data-kind="spec"] {
+  color: var(--color-primary-light);
+}
+
+.work-tile-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  height: 3.25rem;
+  width: 3.25rem;
+  margin: -1.625rem 0 0 -1.625rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(6, 7, 10, 0.55);
+  color: #ffffff;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.work-tile-open:hover .work-tile-play {
+  opacity: 0;
+}
+
+.work-tile-label {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  pointer-events: none;
+}
+
+.work-tile-name {
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.work-tile-meta {
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-tile-open,
+  .work-tile-play {
+    transition: none;
+  }
+}
+
+
+
+/* ============================================
+   SCROLL REVEAL
+   Text rises 20px and fades in as it enters the
+   viewport, line by line for headings. Hidden
+   only while the html element carries "js", so
+   no-JS and reduced-motion visitors always see
+   the text.
+   ============================================ */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js .reveal[data-variant="wipe"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-20% 100% -20% 0);
+  transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: clip-path;
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+  clip-path: inset(-20% 0 -20% 0);
+}
+
+.split-word {
+  display: inline-block;
+}
+
+.js .split-word {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--split-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js .split-text.is-in .split-word {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .split-word {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+
+
 

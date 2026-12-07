@@ -39,7 +39,7 @@ interface Props {
 function Section({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <section className={`rounded-xl border border-card-border bg-card-bg/70 p-5 backdrop-blur-sm ${className}`} aria-label={title}>
-      <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-text-muted mb-3 flex items-center gap-2">
+      <h2 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-3 flex items-center gap-2">
         <span className="w-1.5 h-1.5 rounded-full bg-primary-light" />
         {title}
       </h2>
@@ -84,7 +84,7 @@ function SidebarNewsletter() {
       <div className="relative z-10">
         <div className="flex items-center gap-1.5 mb-2">
           <span className="inline-block w-2 h-2 rounded-full bg-primary-light animate-pulse" />
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-primary-light">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-primary-light">
             BlockFrame Dispatch
           </span>
         </div>
@@ -160,7 +160,7 @@ export default function BlogSidebar({
           <ol className="space-y-3">
             {popular.slice(0, 4).map((p, i) => (
               <li key={p.id} className="flex items-start gap-2.5">
-                <span className="font-mono text-xs font-bold text-primary-light/80 shrink-0 pt-0.5">
+                <span className="text-xs font-bold text-primary-light/80 shrink-0 pt-0.5">
                   #{String(i + 1).padStart(2, "0")}
                 </span>
                 <Link href={p.href} className="group min-w-0">
@@ -207,15 +207,15 @@ export default function BlogSidebar({
         <div className="flex flex-col gap-1.5 text-xs">
           <a href="/llms.txt" className="blog-subscribe-link py-1 hover:text-primary-light flex items-center justify-between">
             <span>llms.txt manifest</span>
-            <span className="text-[10px] font-mono text-text-muted">LLM</span>
+            <span className="text-[10px] text-text-muted">LLM</span>
           </a>
           <a href="/rss.xml" className="blog-subscribe-link py-1 hover:text-primary-light flex items-center justify-between">
             <span>RSS Feed</span>
-            <span className="text-[10px] font-mono text-text-muted">XML</span>
+            <span className="text-[10px] text-text-muted">XML</span>
           </a>
           <a href="/feed.json" className="blog-subscribe-link py-1 hover:text-primary-light flex items-center justify-between">
             <span>JSON Feed</span>
-            <span className="text-[10px] font-mono text-text-muted">API</span>
+            <span className="text-[10px] text-text-muted">API</span>
           </a>
         </div>
       </Section>

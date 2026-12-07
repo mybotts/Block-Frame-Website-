@@ -1,34 +1,59 @@
-"use client";
-
+import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
-import PremiumBackground from "@/components/PremiumBackground";
-import Marketplace from "@/components/Marketplace";
 import Footer from "@/components/Footer";
+import Catalog from "@/components/Catalog";
+import Reveal, { SplitText } from "@/components/Reveal";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Products and skills",
+  description:
+    "Products and skills from BlockFrame Labs. Filter by free, free trial, new, and paid.",
+  alternates: {
+    canonical: "https://www.blockframe.cloud/marketplace/products",
+    types: {
+      "application/rss+xml": "https://www.blockframe.cloud/feed.xml",
+    },
+  },
+};
 
 export default function MarketplaceProductsPage() {
   return (
     <>
       <Navigation />
-      <PremiumBackground />
 
-      <main id="main-content" className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pt-40 pb-24 px-6 md:px-12">
-        <div className="hero-radial-glow opacity-40 z-[-1]" />
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-7xl px-6 pb-24 pt-32 md:px-12 md:pt-40"
+      >
+        <header className="max-w-3xl">
+          <Reveal as="p" variant="wipe" className="vf-kicker">
+            Products and skills
+          </Reveal>
+          <SplitText
+            as="h1"
+            text="Products and skills, in one place."
+            className="mt-4 text-5xl font-extrabold tracking-tight text-text-primary md:text-6xl"
+          />
+          <Reveal as="p" className="mt-6 text-lg leading-8 text-text-secondary">
+            Two sections. Products are systems we build and run with you. Skills are
+            reusable pieces you can drop into your own stack. Filter by free, free trial,
+            new, or paid.
+          </Reveal>
+          <nav aria-label="Sections" className="mt-8 flex flex-wrap gap-3">
+            <a href="#products" className="vf-chip">
+              Products
+            </a>
+            <a href="#skills" className="vf-chip">
+              Skills
+            </a>
+          </nav>
+        </header>
 
-        <div className="w-full max-w-6xl mx-auto">
-          <div className="mb-12 text-center">
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-text-primary leading-tight mb-4">
-              <span className="text-gradient">Marketplace/Products</span>
-            </h1>
-            <p className="text-xl text-text-secondary font-light max-w-2xl mx-auto">
-              Productized growth and content systems, customized to the tools and workflows your business already uses.
-            </p>
-          </div>
-
-          <Marketplace />
-        </div>
+        <Catalog />
       </main>
+
       <Footer />
     </>
   );

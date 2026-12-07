@@ -106,7 +106,7 @@ export default async function BlogsPage({ searchParams }: Props) {
           <header className="mb-10 sm:mb-12">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-card-border/60">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-primary-light font-bold flex items-center gap-2 mb-1.5">
+                <span className="text-xs uppercase tracking-wider text-primary-light font-bold flex items-center gap-2 mb-1.5">
                   <span className="w-2 h-2 rounded-full bg-primary-light animate-pulse" />
                   Live Wire • Daily Technical Dispatches
                 </span>
@@ -115,7 +115,7 @@ export default async function BlogsPage({ searchParams }: Props) {
                 </h1>
               </div>
 
-              <div className="flex items-center gap-3 text-xs font-mono text-text-muted">
+              <div className="flex items-center gap-3 text-xs text-text-muted">
                 <a
                   href="/rss.xml"
                   className="px-3 py-1.5 rounded-full border border-card-border bg-card-bg/60 hover:border-primary-light hover:text-primary-light transition-colors"

@@ -33,7 +33,7 @@ export default function TrendingGrid({ posts }: Props) {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-xs font-bold tracking-wider text-primary-light">
+                  <span className="text-xs font-bold tracking-wider text-primary-light">
                     #{String(idx + 1).padStart(2, "0")} TRENDING
                   </span>
                   <span className="category-pill text-[10px] py-0.5 px-2 bg-accent/15 text-accent-light">

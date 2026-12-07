@@ -43,3 +43,7 @@ next-env.d.ts
 # python
 __pycache__/
 *.py[cod]
+
+# Local scratch frames and Drive cache
+.work-preview/
+.drive-cache/

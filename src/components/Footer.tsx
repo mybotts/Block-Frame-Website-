@@ -2,88 +2,136 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import QuoteModal from "@/components/QuoteModal";
 
 const calendlyHref = "https://calendly.com/blockframemedia/30min";
 
-const serviceLinks = [
-  { label: "AI Systems", href: "/#services" },
-  { label: "Voice Agent", href: "/marketplace/products/voice-agent-24-7" },
-  { label: "Web Engineering", href: "/#services" },
-  { label: "Social Media", href: "/#services" },
-  { label: "Video Production", href: "/#services" },
-  { label: "Book a Call", href: calendlyHref, external: true },
-];
-
-const contentLinks = [
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Blogs", href: "/blogs" },
-  { label: "Videos", href: "/videos" },
-  { label: "Marketplace/Products", href: "/marketplace/products" },
-  { label: "Guides", href: "/guides" },
-  { label: "AI News", href: "/ai-news" },
+const columns = [
+  [
+    { label: "Work", href: "/work" },
+    { label: "Long-form", href: "/work#long-form" },
+    { label: "Short-form", href: "/work#short-form" },
+    { label: "Ads", href: "/work#ads" },
+    { label: "Motion graphics", href: "/work#motion-graphics" },
+    { label: "Process", href: "/#process" },
+  ],
+  [
+    { label: "Products & skills", href: "/marketplace/products" },
+    { label: "Voice agent", href: "/marketplace/products/voice-agent-24-7" },
+    { label: "Blog OS", href: "/marketplace/products/blog-os-automated-notion-cms" },
+    { label: "Proposal-led outreach", href: "/marketplace/products/proposal-led-agentic-outreach" },
+    { label: "Social agent", href: "/marketplace/products/social-agent-multi-platform" },
+    { label: "AI systems and services", href: "/services/ai-systems" },
+    { label: "Web and app engineering", href: "/services/web-apps" },
+  ],
+  [
+    { label: "Blogs", href: "/blogs" },
+    { label: "Guides", href: "/blogs/category/guides" },
+    { label: "Videos", href: "/videos" },
+    { label: "AI News", href: "/ai-news" },
+    { label: "Contact & FAQ", href: "/contact" },
+  ],
 ];
 
 const socialLinks = [
   { label: "X", href: "https://x.com/blockframelabs" },
-  { label: "TikTok", href: "https://www.tiktok.com/@blockframe_labs?_r=1&_t=ZN-96Et1Hif4j8" },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@blockframe_labs?_r=1&_t=ZN-96Et1Hif4j8",
+  },
   { label: "YouTube", href: "https://youtube.com/@blockframelabs?si=Z2MnWDopzMohKjXd" },
-  { label: "Instagram", href: "https://www.instagram.com/blockframelabs?igsh=MWtwYWQycHR3cXJlYw==" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/blockframe_labs?igsh=MWtwYWQycHR3cXJlYw==",
+  },
 ];
-
-function FooterLink({ item }: { item: { label: string; href: string; external?: boolean } }) {
-  if (item.href.startsWith("mailto:")) {
-    return <a href={item.href} className="footer-link">{item.label}</a>;
-  }
-  if (item.external || item.href.startsWith("http")) {
-    return <a href={item.href} target="_blank" rel="noopener noreferrer" className="footer-link">{item.label}</a>;
-  }
-  return <Link href={item.href} className="footer-link">{item.label}</Link>;
-}
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-border bg-background px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 py-16">
-      <div className="grid w-full gap-10 lg:grid-cols-[1.2fr_2fr]">
-        <div className="max-w-md">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="relative h-11 w-11 overflow-hidden bg-surface p-2">
-              <Image src="/images/logo.png" alt="BlockFrame Labs" fill className="object-contain p-1" sizes="44px" />
-            </div>
-            <span className="text-lg font-semibold tracking-tight text-text-primary">BlockFrame Labs</span>
-          </Link>
-          <p className="mt-5 text-sm leading-6 text-text-secondary">
-            We build AI systems and services, web platforms, and content systems for teams that need working infrastructure, not slide decks.
-          </p>
-          <a href={calendlyHref} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center bg-text-primary px-5 text-sm font-semibold text-background transition hover:opacity-85">
-            Book a Call
-          </a>
-        </div>
-
-        <div className="grid gap-8 sm:grid-cols-3">
-          <div>
-            <h3 className="footer-heading">Services</h3>
-            <div className="mt-4 flex flex-col gap-3">
-              {serviceLinks.map((item) => <FooterLink key={item.label} item={item} />)}
-            </div>
+    <footer className="relative z-10 border-t border-border bg-background px-6 py-16 md:px-12 md:py-20">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl">
+            <p className="vf-kicker">Next step</p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-text-primary md:text-5xl">
+              Tell us what needs cutting.
+            </h2>
+            <a
+              href="mailto:contact@blockframe.cloud"
+              className="mt-5 inline-block break-all text-xl font-bold text-primary-light transition hover:opacity-80 md:text-3xl"
+            >
+              contact@blockframe.cloud
+            </a>
           </div>
-          <div>
-            <h3 className="footer-heading">Resources</h3>
-            <div className="mt-4 flex flex-col gap-3">
-              {contentLinks.map((item) => <FooterLink key={item.label} item={item} />)}
-            </div>
-          </div>
-          <div>
-            <h3 className="footer-heading">Social</h3>
-            <div className="mt-4 flex flex-col gap-3">
-              {socialLinks.map((item) => <FooterLink key={item.label} item={item} />)}
-            </div>
+          <div className="flex flex-wrap gap-3">
+            <QuoteModal />
+            <a
+              href={calendlyHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="vf-btn-ghost whitespace-nowrap"
+            >
+              Book 30 minutes
+            </a>
           </div>
         </div>
-      </div>
 
-      <div className="mt-12 flex w-full flex-col gap-3 border-t border-border pt-6 text-xs uppercase tracking-[0.18em] text-text-muted md:flex-row md:items-center md:justify-between">
-        <span>BlockFrame Labs</span>
-        <span>&copy; {new Date().getFullYear()} All rights reserved</span>
+        <div className="mt-14 grid gap-10 border-t border-border pt-10 lg:grid-cols-[1.1fr_2fr]">
+          <div className="max-w-sm">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="relative h-11 w-11 overflow-hidden rounded-lg bg-surface p-2">
+                <Image
+                  src="/images/logo.png"
+                  alt="BlockFrame Labs"
+                  fill
+                  className="object-contain p-1"
+                  sizes="44px"
+                />
+              </div>
+              <span className="whitespace-nowrap text-lg font-semibold tracking-tight text-text-primary">
+                BlockFrame Labs
+              </span>
+            </Link>
+            <p className="mt-5 text-sm leading-6 text-text-secondary">
+              A video editing studio. Long-form, short-form, ads, and motion graphics, cut for the person
+              who has to watch them.
+            </p>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-3">
+            {columns.map((column, index) => (
+              <ul key={index} className="flex flex-col gap-3">
+                {column.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href} className="footer-link">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 text-xs text-text-muted md:flex-row md:items-center md:justify-between">
+          <span>&copy; {new Date().getFullYear()} BlockFrame Labs</span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                {link.label}
+              </a>
+            ))}
+            <Link href="/portfolio" className="footer-link">
+              Portfolio
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );

@@ -16,10 +16,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static routes (including top-priority portfolio)
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
+    "/work",
     "/portfolio",
     "/blogs",
     "/videos",
     "/marketplace/products",
+    "/contact",
     "/ai-news",
     "/guides",
   ].map((route) => ({
@@ -34,8 +36,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority:
       route === ""
         ? 1.0
-        : route === "/portfolio"
+        : route === "/work"
           ? 0.95
+          : route === "/portfolio"
+            ? 0.9
           : route === "/blogs" || route === "/ai-news"
             ? 0.8
             : 0.7,

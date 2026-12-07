@@ -56,7 +56,7 @@ export default function EditorialCover({ featured, briefings }: Props) {
                     {featuredState === "new" ? "New" : "Updated"}
                   </span>
                 )}
-                <span className="text-xs text-text-muted ml-auto font-mono hidden sm:inline">
+                <span className="text-xs text-text-muted ml-auto hidden sm:inline">
                   {featuredMinutes} min read
                 </span>
               </div>
@@ -94,11 +94,11 @@ export default function EditorialCover({ featured, briefings }: Props) {
         {/* Right (4 cols): Top 3 Briefings Stack */}
         <div className="lg:col-span-4 flex flex-col justify-between rounded-2xl border border-card-border bg-card-bg/60 p-5 sm:p-6 backdrop-blur-sm">
           <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-card-border">
-            <span className="font-mono text-xs uppercase tracking-wider text-primary-light font-bold flex items-center gap-2">
+            <span className="text-xs uppercase tracking-wider text-primary-light font-bold flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-primary-light" />
               Top Briefings
             </span>
-            <span className="text-[11px] font-mono text-text-muted uppercase">This Week</span>
+            <span className="text-[11px] text-text-muted uppercase">This Week</span>
           </div>
 
           <div className="flex-1 flex flex-col justify-around divide-y divide-card-border/60">
@@ -113,7 +113,7 @@ export default function EditorialCover({ featured, briefings }: Props) {
                   className="group py-3.5 first:pt-2 last:pb-1 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="font-mono text-xs font-bold tracking-wider text-primary-light">
+                    <span className="text-xs font-bold tracking-wider text-primary-light">
                       #{String(idx + 1).padStart(2, "0")} TRENDING
                     </span>
                     <span className="category-pill text-[10px] py-0.5 px-2 bg-accent/15 text-accent-light">

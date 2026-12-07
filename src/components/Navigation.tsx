@@ -5,22 +5,69 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
+import QuoteModal from "@/components/QuoteModal";
 
+/** The three links that stay in the top bar. Everything else is in the menu. */
 const navItems = [
-  { label: "Services", href: "/#services" },
-  { label: "Products", href: "/marketplace/products" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Blog", href: "/blogs" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Home", href: "/" },
+  { label: "Products & skills", href: "/marketplace/products" },
+  { label: "Blogs", href: "/blogs" },
 ];
 
-const businessMailHref = "mailto:contact@blockframe.cloud?subject=Project%20inquiry%20for%20BlockFrame%20Labs";
-const calendlyHref = "https://calendly.com/blockframemedia/30min";
+const menuGroups = [
+  {
+    title: "Video",
+    links: [
+      { label: "Work", href: "/work" },
+      { label: "Long-form", href: "/work#long-form" },
+      { label: "Short-form", href: "/work#short-form" },
+      { label: "Ads", href: "/work#ads" },
+      { label: "Motion graphics", href: "/work#motion-graphics" },
+      { label: "Process", href: "/#process" },
+    ],
+  },
+  {
+    title: "Studio",
+    links: [
+      { label: "Products & skills", href: "/marketplace/products" },
+      { label: "AI systems and services", href: "/services/ai-systems" },
+      { label: "Web and app engineering", href: "/services/web-apps" },
+      { label: "Voice agent", href: "/marketplace/products/voice-agent-24-7" },
+    ],
+  },
+  {
+    title: "Read and watch",
+    links: [
+      { label: "Blogs", href: "/blogs" },
+      { label: "Guides", href: "/blogs/category/guides" },
+      { label: "Videos", href: "/videos" },
+      { label: "AI News", href: "/ai-news" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "Contact & FAQ", href: "/contact" },
+      { label: "Portfolio", href: "/portfolio" },
+    ],
+  },
+];
+
+const socialLinks = [
+  { label: "X", href: "https://x.com/blockframelabs" },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@blockframe_labs?_r=1&_t=ZN-96Et1Hif4j8",
+  },
+  { label: "YouTube", href: "https://youtube.com/@blockframelabs?si=Z2MnWDopzMohKjXd" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/blockframe_labs?igsh=MWtwYWQycHR3cXJlYw==",
+  },
+];
 
 function isActive(href: string, pathname: string): boolean {
-  if (href.startsWith("/#")) {
-    return pathname === "/";
-  }
+  if (href === "/") return pathname === "/";
   if (href === "/blogs") {
     return (
       pathname === "/blogs" ||
@@ -29,30 +76,38 @@ function isActive(href: string, pathname: string): boolean {
       pathname.startsWith("/post/")
     );
   }
+  if (href === "/marketplace/products") return pathname.startsWith("/marketplace");
   return pathname === href || pathname.startsWith(href + "/");
 }
 
 export default function Navigation() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  // Close mobile menu on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
-  // Close mobile menu on Escape key
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!menuOpen) return;
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape") setMenuOpen(false);
     }
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [mobileMenuOpen]);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
 
-  // Focus trap for mobile menu
-  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
+  // Past the first screenful the bar drops to the logo and the menu button.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   return (
     <>
@@ -75,25 +130,35 @@ export default function Navigation() {
         Skip to main content
       </a>
 
-      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-border bg-nav-bg backdrop-blur-xl" aria-label="Main navigation">
-        <div className="flex h-20 w-full items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
-          <Link href="/" className="group flex items-center gap-3">
-            <div className="relative h-10 w-10 overflow-hidden bg-surface p-1 shadow-[0_0_18px_rgba(0,0,0,0.08)]">
-              <Image src="/images/logo.png" alt="BlockFrame Labs Logo" fill className="object-contain p-1" priority sizes="40px" />
+      <nav
+        className={"site-nav fixed left-0 right-0 top-0 z-50 bg-nav-bg backdrop-blur-xl" + (scrolled ? " is-scrolled" : "")}
+        aria-label="Main navigation"
+      >
+        <div className="nav-inner mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-6 md:px-12">
+          <Link href="/" className="group flex shrink-0 items-center gap-3">
+            <div className="nav-logo relative h-10 w-10 overflow-hidden rounded-lg bg-surface p-1">
+              <Image
+                src="/images/logo.png"
+                alt="BlockFrame Labs Logo"
+                fill
+                className="object-contain p-1"
+                priority
+                sizes="40px"
+              />
             </div>
-            <span className="text-base font-semibold tracking-tight text-text-primary transition-colors group-hover:text-primary-light">
+            <span className="nav-brand-text whitespace-nowrap text-base font-semibold tracking-tight text-text-primary transition-colors group-hover:text-primary-light">
               BlockFrame Labs
             </span>
           </Link>
 
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="nav-links hidden items-center gap-8 md:flex">
             {navItems.map((item) => {
               const active = isActive(item.href, pathname);
               return (
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={"nav-link" + (active ? " text-primary-light" : "")}
+                  className={"nav-link whitespace-nowrap" + (active ? " is-active" : "")}
                   aria-current={active ? "page" : undefined}
                 >
                   {item.label}
@@ -102,98 +167,101 @@ export default function Navigation() {
             })}
           </div>
 
-          <div className="hidden items-center gap-3 md:flex">
-            <ThemeToggle />
-            <Link
-              href="/marketplace/products/voice-agent-24-7"
-              className="nav-link text-primary-light hover:text-primary-light/80"
-            >
-              Voice Agent
-            </Link>
-            <a
-              href={calendlyHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center bg-text-primary px-5 text-sm font-semibold text-background transition hover:opacity-85"
-            >
-              Book a Call
-            </a>
-          </div>
-
-          <div className="flex items-center gap-3 md:hidden">
-            <ThemeToggle />
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="nav-theme inline-flex">
+              <ThemeToggle />
+            </span>
             <button
-              className="inline-flex h-11 w-11 items-center justify-center text-text-secondary transition hover:text-text-primary md:hidden"
-              onClick={() => setMobileMenuOpen(true)}
+              type="button"
+              className="nav-menu inline-flex h-11 w-11 items-center justify-center text-text-secondary transition hover:text-text-primary"
+              onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              aria-expanded={mobileMenuOpen}
+              aria-expanded={menuOpen}
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7h16M4 12h16M4 17h16" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 7h16M4 12h16M4 17h16"
+                />
               </svg>
             </button>
           </div>
         </div>
       </nav>
 
-      {mobileMenuOpen && (
+      {menuOpen && (
         <>
           <button
-            className="fixed inset-0 z-40 bg-black/80 backdrop-blur-md md:hidden"
-            onClick={closeMobileMenu}
+            className="fixed inset-0 z-40 bg-black/80 backdrop-blur-md"
+            onClick={closeMenu}
             aria-label="Close menu backdrop"
             tabIndex={-1}
           />
           <aside
-            className="fixed inset-y-0 right-0 z-50 flex w-80 max-w-[85vw] flex-col border-l border-card-border bg-[#0a0d12] p-6 shadow-2xl md:hidden"
-            style={{ backgroundColor: "#0a0d12" }}
+            className="fixed inset-y-0 right-0 z-50 flex w-[26rem] max-w-[90vw] flex-col overflow-y-auto border-l border-card-border bg-background p-6 shadow-2xl"
             role="dialog"
             aria-modal="true"
-            aria-label="Navigation menu"
+            aria-label="Menu"
           >
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-text-muted">Menu</span>
+              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-text-muted">
+                Menu
+              </span>
               <button
-                className="inline-flex h-10 w-10 items-center justify-center text-text-secondary"
-                onClick={closeMobileMenu}
+                type="button"
+                className="inline-flex h-10 w-10 items-center justify-center text-text-secondary transition hover:text-text-primary"
+                onClick={closeMenu}
                 aria-label="Close menu"
               >
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <span aria-hidden="true" className="text-2xl leading-none">
+                  &times;
+                </span>
               </button>
             </div>
 
-            <div className="mt-10 flex flex-col gap-5">
-              {navItems.map((item) => {
-                const active = isActive(item.href, pathname);
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className={"text-lg font-medium " + (active ? "text-primary-light" : "text-text-primary")}
-                    aria-current={active ? "page" : undefined}
-                    onClick={closeMobileMenu}
+            <div className="mt-10 flex flex-col gap-8">
+              {menuGroups.map((group) => (
+                <div key={group.title}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">
+                    {group.title}
+                  </p>
+                  <div className="mt-4 flex flex-col gap-3">
+                    {group.links.map((link) => (
+                      <Link
+                        key={link.label}
+                        href={link.href}
+                        className="text-lg font-medium text-text-primary transition hover:text-primary-light"
+                        onClick={closeMenu}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 border-t border-border pt-6">
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-link"
                   >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <Link
-                href="/marketplace/products/voice-agent-24-7"
-                className="text-lg font-medium text-primary-light"
-                onClick={closeMobileMenu}
-              >
-                Voice Agent
-              </Link>
-              <a
-                href={calendlyHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-12 items-center justify-center bg-text-primary px-5 text-sm font-semibold text-background"
-              >
-                Book a Call
-              </a>
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+              <div className="mt-6 flex items-center gap-3">
+                <ThemeToggle />
+                <span className="text-sm text-text-secondary">Light or dark</span>
+              </div>
+              <QuoteModal className="vf-btn mt-6 w-full" onOpen={closeMenu} />
             </div>
           </aside>
         </>

@@ -76,7 +76,7 @@ function ArticleNewsletterCard() {
       <div className="relative z-10">
         <div className="flex items-center gap-1.5 mb-2">
           <span className="w-1.5 h-1.5 rounded-full bg-primary-light animate-pulse" />
-          <span className="font-mono text-[10px] uppercase tracking-wider text-primary-light font-bold">
+          <span className="text-[10px] uppercase tracking-wider text-primary-light font-bold">
             BlockFrame Wire
           </span>
         </div>
@@ -257,7 +257,7 @@ export default function PostArticle({
                   <div className="sticky top-32 space-y-5">
                     {toc && toc.length >= 2 && (
                       <nav className="max-h-[50vh] overflow-y-auto border border-card-border bg-card-bg rounded-xl p-5">
-                        <p className="text-xs uppercase font-mono font-bold tracking-wider text-text-muted mb-3 flex items-center gap-1.5">
+                        <p className="text-xs uppercase font-bold tracking-wider text-text-muted mb-3 flex items-center gap-1.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-primary-light" />
                           On this page
                         </p>

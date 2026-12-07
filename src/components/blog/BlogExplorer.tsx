@@ -156,7 +156,7 @@ function InlineNewsletterCard() {
         <div className="max-w-xl">
           <div className="flex items-center gap-2 mb-2">
             <span className="inline-block w-2 h-2 rounded-full bg-primary-light" />
-            <span className="font-mono text-xs uppercase tracking-wider text-primary-light font-bold">
+            <span className="text-xs uppercase tracking-wider text-primary-light font-bold">
               BlockFrame Intelligence
             </span>
           </div>

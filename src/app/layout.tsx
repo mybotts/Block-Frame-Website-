@@ -42,7 +42,6 @@ export const metadata: Metadata = {
     ]
   },
   alternates: {
-    canonical: "/",
     types: {
       "application/rss+xml": "https://www.blockframe.cloud/feed.xml",
     },
@@ -91,7 +90,7 @@ export default function RootLayout({
     ],
     contactPoint: {
       "@type": "ContactPoint",
-      email: "hello@blockframe.cloud",
+      email: "contact@blockframe.cloud",
       contactType: "customer service"
     },
     foundingDate: "2023",
@@ -118,17 +117,20 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    url: "https://www.blockframe.cloud",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://www.blockframe.cloud/search?s={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    name: "BlockFrame Labs",
+    url: "https://www.blockframe.cloud"
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${lora.variable}`}>
       <head>
+        {/* Marks the document as script-enabled before first paint, so scroll-reveal CSS only hides text when JS can reveal it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js');",
+          }}
+        />
+
         {/* Resource Hints for Analytics & Performance */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
@@ -166,7 +168,7 @@ export default function RootLayout({
           async
         />
       </head>
-      <body className={`${inter.variable} ${lora.variable} antialiased`}>
+      <body className="antialiased">
         <ThemeProvider>
           {children}
         </ThemeProvider>

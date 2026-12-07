@@ -111,7 +111,7 @@ export default function PostCard({ post, variant = "default" }: { post: BlogPost
             </span>
             <FreshnessBadge post={post} />
           </div>
-          <span className="text-xs font-mono text-text-muted">
+          <span className="text-xs text-text-muted">
             {minutes} min read
           </span>
         </div>
