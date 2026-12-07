@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
@@ -56,87 +56,137 @@ function matches(item: CatalogItem, filter: FilterId): boolean {
   return !hasFreeTier(item);
 }
 
-function CatalogCard({ item }: { item: CatalogItem }) {
+/**
+ * One line per item. The title, category and price stay visible; the image,
+ * description, highlights, tiers and call to action open on click.
+ */
+function CatalogRow({ item }: { item: CatalogItem }) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
   const href =
     item.href ?? (item.kind === "product" ? "/marketplace/products/" + item.id : undefined);
-  const gradient = item.gradient ?? "from-cyan-500/30 via-slate-900/40 to-blue-700/30";
+  const gradient = item.gradient ?? "from-amber-500/20 via-slate-900/40 to-stone-700/30";
 
   return (
-    <article className="vf-card flex h-full flex-col overflow-hidden">
-      <div className={"relative h-44 overflow-hidden bg-gradient-to-br " + gradient}>
-        {item.image ? (
-          <Image
-            src={item.image}
-            alt={item.title}
-            fill
-            className="object-cover"
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs font-medium uppercase tracking-[0.12em] text-text-secondary">
+    <article className="vf-card overflow-hidden">
+      <h3 className="m-0">
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls={panelId}
+          className="group flex w-full items-center gap-3 px-5 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary-light"
+        >
+          <span className="min-w-0 flex-1 truncate text-base font-bold text-text-primary transition-colors group-hover:text-primary-light">
             {item.title}
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="vf-chip">{item.category}</span>
-          {item.badge ? <span className="vf-chip">{item.badge}</span> : null}
+          </span>
+          <span className="vf-chip hidden shrink-0 sm:inline-flex">{item.category}</span>
+          {item.badge ? (
+            <span className="vf-chip hidden shrink-0 md:inline-flex">{item.badge}</span>
+          ) : null}
           {hasFreeTrial(item) ? (
-            <span className="vf-chip" data-kind="spec">
+            <span className="vf-chip hidden shrink-0 md:inline-flex" data-kind="spec">
               Free trial
             </span>
           ) : null}
-          {hasFreeTier(item) ? (
-            <span className="vf-chip" data-kind="spec">
-              Free
+          {item.price ? (
+            <span className="hidden shrink-0 text-xs uppercase tracking-[0.14em] text-text-muted lg:inline">
+              {item.price}
             </span>
           ) : null}
-        </div>
+          <span
+            aria-hidden="true"
+            className={
+              "shrink-0 text-xl leading-none text-primary-light transition-transform " +
+              (open ? "rotate-45" : "")
+            }
+          >
+            +
+          </span>
+        </button>
+      </h3>
 
-        <h3 className="mt-4 text-lg font-bold text-text-primary">{item.title}</h3>
-        <p className="mt-2 text-sm leading-6 text-text-secondary">{item.description}</p>
-
-        {item.highlights && item.highlights.length > 0 ? (
-          <ul className="mt-4 grid gap-2">
-            {item.highlights.map((highlight) => (
-              <li key={highlight} className="flex gap-2 text-xs leading-5 text-text-secondary">
-                <span aria-hidden="true" className="mt-1 text-primary-light">
-                  &#10003;
-                </span>
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {item.tiers && item.tiers.length > 0 ? (
-          <div className="mt-4 grid gap-2">
-            {item.tiers.map((tier) => (
-              <div key={tier.name} className="rounded-lg bg-surface-light p-3">
-                <div className="text-xs font-semibold uppercase tracking-[0.08em] text-text-secondary">
-                  {tier.name}
-                </div>
-                <p className="mt-1 text-xs leading-5 text-text-secondary">{tier.description}</p>
+      <div id={panelId} hidden={!open} className="border-t border-border px-5 pb-6 pt-5">
+        <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+          <div
+            className={
+              "relative h-40 overflow-hidden rounded-lg bg-gradient-to-br lg:h-full lg:min-h-[160px] " +
+              gradient
+            }
+          >
+            {item.image ? (
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 220px, 100vw"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs font-medium uppercase tracking-[0.12em] text-text-secondary">
+                {item.title}
               </div>
-            ))}
+            )}
           </div>
-        ) : null}
 
-        <div className="mt-6 pt-2">
-          {item.price ? (
-            <p className="mb-3 text-xs uppercase tracking-[0.14em] text-text-muted">
-              {item.price}
-            </p>
-          ) : null}
-          {href ? (
-            <Link href={href} className="vf-btn w-full">
-              {item.cta ?? "See details"}
-            </Link>
-          ) : (
-            <span className="text-sm text-text-muted">Details coming soon.</span>
-          )}
+          <div className="min-w-0">
+            {/* The header row already carries these from the small breakpoint up. */}
+            <div className="flex flex-wrap items-center gap-2 sm:hidden">
+              <span className="vf-chip">{item.category}</span>
+              {item.badge ? <span className="vf-chip">{item.badge}</span> : null}
+              {hasFreeTrial(item) ? (
+                <span className="vf-chip" data-kind="spec">
+                  Free trial
+                </span>
+              ) : null}
+              {hasFreeTier(item) ? (
+                <span className="vf-chip" data-kind="spec">
+                  Free
+                </span>
+              ) : null}
+            </div>
+
+            <p className="mt-3 text-sm leading-6 text-text-secondary">{item.description}</p>
+
+            {item.highlights && item.highlights.length > 0 ? (
+              <ul className="mt-4 grid gap-2">
+                {item.highlights.map((highlight) => (
+                  <li key={highlight} className="flex gap-2 text-xs leading-5 text-text-secondary">
+                    <span aria-hidden="true" className="mt-1 text-primary-light">
+                      &#10003;
+                    </span>
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {item.tiers && item.tiers.length > 0 ? (
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                {item.tiers.map((tier) => (
+                  <div key={tier.name} className="rounded-lg bg-surface-light p-3">
+                    <div className="text-xs font-semibold uppercase tracking-[0.08em] text-text-secondary">
+                      {tier.name}
+                    </div>
+                    <p className="mt-1 text-xs leading-5 text-text-secondary">{tier.description}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              {item.price ? (
+                <p className="text-xs uppercase tracking-[0.14em] text-text-muted">{item.price}</p>
+              ) : null}
+              {href ? (
+                <Link href={href} className="vf-btn">
+                  {item.cta ?? "See details"}
+                </Link>
+              ) : (
+                <span className="text-sm text-text-muted">Details coming soon.</span>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </article>
@@ -168,10 +218,10 @@ function Section({
       </div>
 
       {visible.length > 0 ? (
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3">
           {visible.map((item, index) => (
-            <Reveal key={item.id} delay={index * 70} className="h-full">
-              <CatalogCard item={item} />
+            <Reveal key={item.id} delay={index * 70}>
+              <CatalogRow item={item} />
             </Reveal>
           ))}
         </div>
@@ -250,9 +300,9 @@ export default function Catalog() {
       </div>
 
       {loading ? (
-        <div className="mt-20 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-20 grid gap-3">
           {[1, 2, 3].map((index) => (
-            <div key={index} className="vf-card h-80 animate-pulse" />
+            <div key={index} className="vf-card h-14 animate-pulse" />
           ))}
         </div>
       ) : (
