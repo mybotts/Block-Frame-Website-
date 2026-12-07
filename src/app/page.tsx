@@ -168,8 +168,8 @@ export default function Home() {
       <main id="main-content" className="overflow-hidden">
         {/* ================= HERO ================= */}
         <section className="mx-auto w-full max-w-7xl px-6 pb-16 pt-32 md:px-12 md:pb-20 md:pt-40">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+          <div className="grid gap-10 lg:gap-12">
+            <div className="max-w-3xl">
               <Reveal as="p" variant="wipe" className="vf-hero-label">
                 Video editing studio
               </Reveal>
@@ -194,7 +194,7 @@ export default function Home() {
               </Reveal>
             </div>
 
-            <div className="lg:col-span-7">
+            <div>
               <Stage3D items={stageItems} />
             </div>
           </div>

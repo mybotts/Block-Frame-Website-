@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import WorkLightbox from "@/components/WorkLightbox";
 import type { WorkItem } from "@/lib/work";
@@ -75,19 +76,27 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
         // to keep both ends in frame.
         const tilt = rowWidth > 6 ? 0.26 : 0.36;
         const halfFov = (32 / 2) * (Math.PI / 180);
-        const fitDistance = rowWidth / 2 / (Math.tan(halfFov) * (16 / 9));
-        camera.position.set(0, 0, Math.max(6.4, fitDistance * 1.06));
+        const tallest = sizes.reduce((max, size) => Math.max(max, size.h), 0);
+        // The box is not always 16:9, so the camera is fitted to the row in both
+        // directions and refitted whenever the box changes shape.
+        const fitCamera = (aspect: number) => {
+          const widthFit = rowWidth / 2 / (Math.tan(halfFov) * aspect);
+          const heightFit = tallest / 2 / Math.tan(halfFov);
+          camera.position.set(0, 0, Math.max(6.4, Math.max(widthFit, heightFit) * 1.06));
+        };
+        fitCamera(16 / 9);
 
         const videos: HTMLVideoElement[] = [];
         const meshes: Array<InstanceType<typeof THREE.Mesh>> = [];
         const disposables: Array<{ dispose: () => void }> = [];
 
-        // The plain fallback video is already on screen, so the stage videos only
-        // start loading after the first frame. The 3D scene swaps in once every
-        // plane has picture, or after a short timeout if one never arrives.
+        // Every plane carries its poster from the first frame, so the stage is
+        // complete as soon as the posters are in. It swaps in once they have all
+        // loaded, or after a short timeout if one never arrives.
         let readySent = false;
         let readyTimer = 0;
-        let loadedCount = 0;
+        let pendingPosters = 0;
+        const videoTimers: number[] = [];
         const markReady = () => {
           if (readySent || disposed) return;
           readySent = true;
@@ -103,7 +112,6 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
           video.playsInline = true;
           video.preload = "auto";
           video.crossOrigin = "anonymous";
-          if (item.poster) video.poster = item.poster;
           videos.push(video);
 
           const texture = new THREE.VideoTexture(video);
@@ -112,17 +120,30 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
           texture.magFilter = THREE.LinearFilter;
           disposables.push(texture);
 
+          // The poster is a few kilobytes, so the plane is on screen at once and
+          // the video only replaces it once it has a frame.
+          const onPoster = () => {
+            if (disposed) return;
+            pendingPosters -= 1;
+            if (pendingPosters <= 0) markReady();
+          };
+          if (item.poster) pendingPosters += 1;
+          const posterTexture = item.poster
+            ? new THREE.TextureLoader().load(item.poster, onPoster, undefined, onPoster)
+            : null;
+          if (posterTexture) {
+            posterTexture.colorSpace = THREE.SRGBColorSpace;
+            disposables.push(posterTexture);
+          }
+
           const geometry = new THREE.PlaneGeometry(w, h);
-          const material = new THREE.MeshBasicMaterial({ map: texture });
+          const material = new THREE.MeshBasicMaterial({ map: posterTexture ?? texture });
           disposables.push(geometry, material);
 
           const mesh = new THREE.Mesh(geometry, material);
           const depth = centres[index] / (rowWidth / 2 || 1);
           mesh.position.set(centres[index], 0, -Math.abs(depth) * 1.15);
           mesh.rotation.y = -depth * 0.44;
-          // A plane stays out of the scene until its own video has a frame, so
-          // the stage never shows an empty black rectangle.
-          mesh.visible = false;
 
           const frameGeometry = new THREE.PlaneGeometry(w + 0.09, h + 0.09);
           const frameMaterial = new THREE.MeshBasicMaterial({
@@ -139,9 +160,10 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
             "loadeddata",
             () => {
               if (disposed) return;
-              mesh.visible = true;
-              loadedCount += 1;
-              if (loadedCount >= list.length) markReady();
+              material.map = texture;
+              material.needsUpdate = true;
+              const play = video.play();
+              if (play && typeof play.catch === "function") play.catch(() => {});
             },
             { once: true }
           );
@@ -149,6 +171,9 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
           group.add(mesh);
           meshes.push(mesh);
         });
+
+        // Do not wait on a poster that never arrives.
+        readyTimer = window.setTimeout(markReady, 800);
 
         let targetX = 0;
         let targetY = 0;
@@ -226,6 +251,7 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
           const h = host.clientHeight || 1;
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
+          fitCamera(camera.aspect);
           camera.updateProjectionMatrix();
         };
         const observer = new ResizeObserver(resize);
@@ -255,14 +281,22 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
         };
         frameId = requestAnimationFrame(tick);
 
+        // The posters are already up, so the videos stream in behind them. The
+        // plane nearest the centre of the row takes the bandwidth first.
         const startVideos = () => {
           if (disposed) return;
-          videos.forEach((video, index) => {
-            video.src = list[index].src;
-            const play = video.play();
-            if (play && typeof play.catch === "function") play.catch(() => {});
+          const order = centres
+            .map((centre, index) => ({ index, distance: Math.abs(centre) }))
+            .sort((a, b) => a.distance - b.distance);
+          order.forEach(({ index }, rank) => {
+            videoTimers.push(
+              window.setTimeout(() => {
+                if (disposed) return;
+                videos[index].src = list[index].src;
+                videos[index].load();
+              }, rank * 350)
+            );
           });
-          readyTimer = window.setTimeout(markReady, 2500);
         };
         if (typeof requestIdleCallback === "function") {
           requestIdleCallback(startVideos, { timeout: 1200 });
@@ -272,6 +306,7 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
 
         teardown = () => {
           window.clearTimeout(readyTimer);
+          videoTimers.forEach((id) => window.clearTimeout(id));
           cancelAnimationFrame(frameId);
           observer.disconnect();
           host.removeEventListener("pointerdown", onPointerDown);
@@ -302,7 +337,7 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
 
   return (
     <>
-      <div ref={hostRef} className="stage3d aspect-video w-full" aria-label="Recent work in 3D">
+      <div ref={hostRef} className="stage3d aspect-video w-full lg:aspect-[21/9]" aria-label="Recent work in 3D">
         {(!ready || failed) && fallback && (
           <div className="stage3d-fallback">
             {fallback.poster ? (
@@ -312,18 +347,28 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
                 aria-hidden="true"
               />
             ) : null}
-            <video
-              className="stage3d-fallback-video"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster={fallback.poster}
-              aria-label={fallback.title}
+            {/* A still, not a second copy of the video: the stage plays it once. */}
+            <button
+              type="button"
+              className="stage3d-fallback-open"
+              onClick={() => setOpenIndex(0)}
+              aria-label={"Play " + fallback.title}
             >
-              <source src={fallback.src} type="video/mp4" />
-            </video>
+              {fallback.poster ? (
+                <Image
+                  className="stage3d-fallback-image"
+                  src={fallback.poster}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1280px) 100vw, 1184px"
+                />
+              ) : null}
+              <span className="stage3d-fallback-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+                  <path d="M8 5.5v13l11-6.5-11-6.5z" />
+                </svg>
+              </span>
+            </button>
           </div>
         )}
         {/* The planes live in the canvas, so keyboard users get the same cuts here. */}
