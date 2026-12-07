@@ -4,7 +4,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import WorkCard from "@/components/WorkCard";
 import Reveal, { SplitText } from "@/components/Reveal";
-import { itemsByLane, lanes } from "@/lib/work";
+import { itemsByLane, lanes, workItems } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -16,11 +16,51 @@ export const metadata: Metadata = {
       "application/rss+xml": "https://www.blockframe.cloud/feed.xml",
     },
   },
+  openGraph: {
+    title: "Work | BlockFrame Labs",
+    description:
+      "Video work from BlockFrame Labs: ads, short-form, long-form, and motion graphics. Client work and labelled spec work.",
+    url: "https://www.blockframe.cloud/work",
+    siteName: "BlockFrame Labs",
+    images: [{ url: "/images/og-preview.png", width: 1200, height: 630, alt: "BlockFrame Labs Video Work" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Work | BlockFrame Labs",
+    description:
+      "Video work from BlockFrame Labs: ads, short-form, long-form, and motion graphics.",
+    images: ["/images/og-preview.png"],
+  },
+};
+
+const workVideoListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "BlockFrame Labs Selected Video Work",
+  itemListElement: workItems.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "VideoObject",
+      name: item.title,
+      description: `${item.lane} (${item.kind} work)${item.note ? " — " + item.note : ""}`,
+      contentUrl: `https://www.blockframe.cloud${item.src}`,
+      thumbnailUrl: item.poster
+        ? `https://www.blockframe.cloud${item.poster}`
+        : "https://www.blockframe.cloud/images/og-preview.png",
+      uploadDate: "2026-12-07T00:00:00Z",
+    },
+  })),
 };
 
 export default function WorkPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(workVideoListSchema) }}
+      />
       <Navigation />
 
       <main id="main-content" className="mx-auto w-full max-w-7xl px-6 pb-24 pt-32 md:px-12 md:pt-40">

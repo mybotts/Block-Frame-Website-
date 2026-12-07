@@ -114,11 +114,12 @@ function CatalogRow({ item }: { item: CatalogItem }) {
               gradient
             }
           >
-            {item.image ? (
+            {open && item.image ? (
               <Image
                 src={item.image}
                 alt={item.title}
                 fill
+                loading="eager"
                 className="object-cover"
                 sizes="(min-width: 1024px) 220px, 100vw"
               />

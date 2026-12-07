@@ -16,6 +16,22 @@ export const metadata: Metadata = {
       "application/rss+xml": "https://www.blockframe.cloud/feed.xml",
     },
   },
+  openGraph: {
+    title: "Products and skills | BlockFrame Labs",
+    description:
+      "Products and skills from BlockFrame Labs. AI systems, Blog OS, Voice Agent, and Social Agent.",
+    url: "https://www.blockframe.cloud/marketplace/products",
+    siteName: "BlockFrame Labs",
+    images: [{ url: "/images/og-preview.png", width: 1200, height: 630, alt: "BlockFrame Labs Products & Skills" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Products and skills | BlockFrame Labs",
+    description:
+      "Products and skills from BlockFrame Labs. AI systems, Blog OS, Voice Agent, and Social Agent.",
+    images: ["/images/og-preview.png"],
+  },
 };
 
 export default function MarketplaceProductsPage() {

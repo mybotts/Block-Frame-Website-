@@ -30,20 +30,52 @@ function useInView(ref: React.RefObject<HTMLElement | null>, rootMargin: string)
       el.classList.add("is-in");
       return;
     }
+
+    let done = false;
+    const revealNow = () => {
+      if (done) return;
+      done = true;
+      el.classList.add("is-in");
+      observer.disconnect();
+      window.removeEventListener("scroll", checkPosition);
+      window.removeEventListener("resize", checkPosition);
+      window.removeEventListener("hashchange", checkPosition);
+    };
+
+    const checkPosition = () => {
+      const rect = el.getBoundingClientRect();
+      // Reveal any element already in view OR scrolled past above (e.g. anchor links & fast mobile scrolls).
+      if (rect.top <= window.innerHeight * 0.96) {
+        revealNow();
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            el.classList.add("is-in");
-            observer.disconnect();
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.96) {
+            revealNow();
             return;
           }
         }
       },
       { rootMargin, threshold: 0 }
     );
+
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", checkPosition, { passive: true });
+    window.addEventListener("resize", checkPosition, { passive: true });
+    window.addEventListener("hashchange", checkPosition, { passive: true });
+    const raf = window.requestAnimationFrame(checkPosition);
+
+    return () => {
+      done = true;
+      window.cancelAnimationFrame(raf);
+      observer.disconnect();
+      window.removeEventListener("scroll", checkPosition);
+      window.removeEventListener("resize", checkPosition);
+      window.removeEventListener("hashchange", checkPosition);
+    };
   }, [ref, rootMargin]);
 }
 

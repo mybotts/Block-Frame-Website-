@@ -13,7 +13,9 @@ import { faqItems } from "@/lib/faq";
 import { homeItems, itemsByLane, lanes, stageItems } from "@/lib/work";
 
 export const metadata: Metadata = {
-  title: "Video editing studio",
+  title: {
+    absolute: "BlockFrame Labs | Video Editing Studio",
+  },
   description:
     "BlockFrame Labs is a video editing studio. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
   alternates: {
@@ -21,6 +23,30 @@ export const metadata: Metadata = {
     types: {
       "application/rss+xml": "https://www.blockframe.cloud/feed.xml",
     },
+  },
+  openGraph: {
+    title: "BlockFrame Labs | Video Editing Studio",
+    description:
+      "One offer, four lanes. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
+    url: "https://www.blockframe.cloud/",
+    siteName: "BlockFrame Labs",
+    images: [
+      {
+        url: "/images/og-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "BlockFrame Labs - Video Editing Studio",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BlockFrame Labs | Video Editing Studio",
+    description:
+      "One offer, four lanes. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
+    images: ["/images/og-preview.png"],
   },
 };
 
@@ -88,30 +114,6 @@ const otherServices = [
   },
 ];
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://www.blockframe.cloud/#organization",
-  name: "BlockFrame Labs",
-  description: "Video editing studio for long-form, short-form, ads, and motion graphics.",
-  url: "https://www.blockframe.cloud",
-  logo: "https://www.blockframe.cloud/images/logo.png",
-  email: "contact@blockframe.cloud",
-  sameAs: [
-    "https://x.com/blockframelabs",
-    "https://linkedin.com/company/blockframelabs",
-  ],
-  knowsAbout: [
-    "Video editing",
-    "Long-form video",
-    "Short-form video",
-    "DTC ads",
-    "Motion graphics",
-    "AI systems and services",
-    "Web engineering",
-  ],
-};
-
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -134,6 +136,19 @@ const serviceSchema = {
   },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
 export default function Home() {
   const emptyLanes = lanes.filter((lane) => itemsByLane(lane.id).length === 0);
 
@@ -141,11 +156,11 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       <Navigation />

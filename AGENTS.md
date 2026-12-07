@@ -3,7 +3,7 @@
 **Canonical Reference:** Read [BLOCKFRAME_LABS_COMPANY_REFERENCE.md](./BLOCKFRAME_LABS_COMPANY_REFERENCE.md) first for the complete company overview, brand voice, design tokens, Notion CMS architecture, API routes, and product catalog.
 
 ## Quick Workspace Orientation
-- **This Repository (`D:\BlockFrame\website`):** Next.js 16.2.1 (App Router + Turbopack), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Notion CMS (`@notionhq/client`).
+- **This Repository (`D:\BlockFrame\website`):** Next.js 16.2.1 (App Router + Turbopack), React 19, TypeScript, Tailwind CSS v4, Three.js (`three`), Framer Motion, Notion CMS (`@notionhq/client`), Kit v4 newsletter sync.
 - **GitHub Remote:** `https://github.com/mybotts/Block-Frame-Website-.git` (`origin/main` auto-deploys live to `https://www.blockframe.cloud` via Vercel behind Cloudflare).
 - **Related Laptop Folders:**
   - `D:\BlockFrame\` — Brand assets (`Logo/`, `BlockFrame Labs Brandbook.pdf`)
@@ -26,7 +26,7 @@ npm run build                     # Production TypeScript + Next.js build verifi
 1. **You CAN:** Read the codebase and local BlockFrame folders, write/edit code, run `npm run lint` and `npm run build`, commit cleanly, and push to `origin main` (which auto-deploys via Vercel) when completing a requested change.
 2. **ASK Sergeo BEFORE:** Touching the VPS server (`76.13.255.164`), restarting VPS services, modifying `.env*` files, deleting files/databases, or incurring paid API/media costs.
 3. **Design & Copy Rules:**
-   - Default Dark Mode (`#06070a` background, `#00b3bf` / `#00d4e0` accent tokens in `src/app/globals.css`), also keep Light Mode (`.light`) clean.
-   - Keep loader/overlay `z-index` layering safe (`body::after` grain is `z-[9998]`; nav is `z-50`).
-   - Brand copy: Say **"AI systems and services"** rather than "AI agents" in public copy, and **do not use em dashes** (`—`) in prose.
+   - Warm studio theme: `#06070a` dark / `#f5f6f8` light backgrounds, amber accents (`#f0a44a` dark, `#9a5a08` light; keep `.light .vf-btn` white text `#ffffff`), upright `Inter` typography (plus `Lora` editorial accents).
+   - Keep `Reveal` / overlay `z-index` layering safe (global nav `z-50`).
+   - Copy: Video studio first (*"Video that does the selling."*), label *Client work* vs. *Spec* clearly, say **"AI systems and services"** in general agency prose, and **do not use em dashes** (`—`) in prose.
 4. **Keep Knowledge Synced:** Whenever you ship significant changes (new routes, services, products, credentials, analytics, CMS behavior), update `BLOCKFRAME_LABS_COMPANY_REFERENCE.md` in the same commit and remind Sergeo (or update Google Drive `BlockFrame Labs Knowledge` if Drive CLI access is available and approved) so cloud agents stay aligned.

@@ -18,8 +18,29 @@ export default function QuoteForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("sending");
     setError("");
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name) {
+      setStatus("error");
+      setError("Please enter your name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("error");
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (!message) {
+      setStatus("error");
+      setError("Please tell us briefly what needs cutting and your deadline.");
+      return;
+    }
+
+    setStatus("sending");
 
     const form = e.currentTarget;
     const honeypot = (form.elements.namedItem("_hp") as HTMLInputElement | null)?.value ?? "";
@@ -30,10 +51,10 @@ export default function QuoteForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          workspace: formData.workspace,
-          message: `${laneLine}${formData.message}`,
+          name,
+          email,
+          workspace: formData.workspace.trim(),
+          message: `${laneLine}${message}`,
           _hp: honeypot,
         }),
       });
@@ -143,7 +164,7 @@ export default function QuoteForm() {
       </label>
 
       {status === "error" && (
-        <p role="alert" className="text-sm text-text-secondary">
+        <p role="alert" className="text-sm font-medium text-primary-light">
           {error}
         </p>
       )}

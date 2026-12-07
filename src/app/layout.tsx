@@ -16,21 +16,21 @@ const lora = Lora({
 
 export const metadata: Metadata = {
   title: {
-    default: "BlockFrame Labs | Architecting Autonomy",
+    default: "BlockFrame Labs | Video Editing Studio",
     template: "%s | BlockFrame Labs",
   },
   description:
-    "We build AI systems and services, web platforms, and content services. BlockFrame Labs deploys practical automation for teams that need results, not experiments.",
+    "BlockFrame Labs is a video editing studio. Long-form, short-form, ads, and motion graphics, alongside practical AI systems and web engineering.",
   keywords: [
-    "AI Systems",
-    "AI Automation",
-    "OpenClaw",
-    "LLM Systems",
-    "Next.js",
-    "Agency",
-    "Automation Services",
+    "Video editing studio",
+    "Long-form video editing",
+    "Short-form video editing",
+    "DTC video ads",
+    "Motion graphics",
+    "AI systems and services",
     "Blog OS",
     "Notion CMS Automation",
+    "Web engineering",
   ],
   authors: [{ name: "BlockFrame Labs" }],
   metadataBase: new URL("https://www.blockframe.cloud"),
@@ -47,17 +47,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "BlockFrame Labs | Architecting Autonomy",
+    title: "BlockFrame Labs | Video Editing Studio",
     description:
-      "Practical AI systems and services and web engineering. We build automation services, support workflows, web platforms, and content systems with reliable pricing.",
-    url: "https://blockframe.cloud",
+      "One offer, four lanes. Long-form, short-form, ads, and motion graphics, built to hold attention and move the viewer to the next step.",
+    url: "https://www.blockframe.cloud",
     siteName: "BlockFrame Labs",
     images: [
       {
         url: "/images/og-preview.png",
         width: 1200,
         height: 630,
-        alt: "BlockFrame Labs - Advanced AI Engineering"
+        alt: "BlockFrame Labs - Video Editing Studio"
       }
     ],
     locale: "en_US",
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BlockFrame Labs | Architecting Autonomy",
+    title: "BlockFrame Labs | Video Editing Studio",
     description:
-      "Practical AI systems and services, automation, and web engineering. Reliable pricing. Real execution.",
+      "One offer, four lanes. Long-form, short-form, ads, and motion graphics, built to hold attention and move the viewer to the next step.",
     images: ["/images/og-preview.png"],
   }
 };
@@ -80,13 +80,18 @@ export default function RootLayout({
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://www.blockframe.cloud/#organization",
     name: "BlockFrame Labs",
+    description:
+      "Video editing studio for long-form, short-form, ads, and motion graphics, alongside practical AI systems and web engineering.",
     url: "https://www.blockframe.cloud",
     logo: "https://www.blockframe.cloud/images/logo.png",
+    email: "contact@blockframe.cloud",
     sameAs: [
       "https://x.com/blockframelabs",
-      "https://linkedin.com/company/blockframelabs",
-      "https://github.com/blockframelabs"
+      "https://youtube.com/@blockframelabs",
+      "https://www.tiktok.com/@blockframe_labs",
+      "https://www.instagram.com/blockframe_labs"
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -96,18 +101,40 @@ export default function RootLayout({
     foundingDate: "2023",
     founder: {
       "@type": "Person",
-      name: "Sergeo"
+      name: "Sergeo Ndonwi"
     },
-    employeeCount: "2-10",
+    knowsAbout: [
+      "Video editing",
+      "Long-form video",
+      "Short-form video",
+      "DTC ads",
+      "Motion graphics",
+      "AI systems and services",
+      "Web engineering"
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Blockframe Labs Services",
+      name: "BlockFrame Labs Services",
       itemListElement: [
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
+            name: "Video Editing Studio"
+          }
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
             name: "AI Systems Deployment"
+          }
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Web & App Engineering"
           }
         }
       ]
@@ -161,11 +188,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          src="/widget.js"
-          data-tenant-id="ece0006a-670e-4888-b8ea-f1a95013a03c"
-          async
         />
       </head>
       <body className="antialiased">

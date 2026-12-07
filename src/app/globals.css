@@ -38,10 +38,10 @@
    LIGHT THEME
    ============================================ */
 .light {
-  --color-primary: #b06a10;
-  --color-primary-light: #8a4f06;
-  --color-primary-dark: #6e3d04;
-  --color-accent: #b06a10;
+  --color-primary: #9a5a08;
+  --color-primary-light: #7e4805;
+  --color-primary-dark: #613603;
+  --color-accent: #9a5a08;
   --color-background: #f5f6f8;
   --color-surface: #ffffff;
   --color-surface-light: #ebedf0;
@@ -462,6 +462,9 @@
 }
 .vf-btn:hover {
   background: var(--color-primary-light);
+}
+.light .vf-btn {
+  color: #ffffff;
 }
 .vf-btn:focus-visible,
 .vf-btn-ghost:focus-visible {

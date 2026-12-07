@@ -16,11 +16,44 @@ export const metadata: Metadata = {
       "application/rss+xml": "https://www.blockframe.cloud/feed.xml",
     },
   },
+  openGraph: {
+    title: "Contact and FAQ | BlockFrame Labs",
+    description:
+      "Questions buyers ask about video editing, and a form to request a quote from BlockFrame Labs.",
+    url: "https://www.blockframe.cloud/contact",
+    siteName: "BlockFrame Labs",
+    images: [{ url: "/images/og-preview.png", width: 1200, height: 630, alt: "Contact BlockFrame Labs" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact and FAQ | BlockFrame Labs",
+    description:
+      "Questions buyers ask about video editing, and a form to request a quote from BlockFrame Labs.",
+    images: ["/images/og-preview.png"],
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
 };
 
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Navigation />
 
       <main id="main-content" className="overflow-hidden">
