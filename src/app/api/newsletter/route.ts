@@ -10,6 +10,13 @@ import { Client } from '@notionhq/client'
 //   Date (date), Source (select), Status (select).
 // If NOTION_NEWSLETTER_DB_ID is set, it wins — lets Sergeo split the stream
 // later by creating a dedicated database and adding the env var in Vercel.
+//
+// After the Notion write, the address is also pushed to Kit (KIT_API_KEY), which
+// is what actually sends the newsletters. Kit needs two calls: create the
+// subscriber, then add them to the form named by KIT_FORM_ID so the opt-in is
+// recorded there. Without KIT_FORM_ID only the first call runs. A Kit failure
+// never fails the signup: the address is already safe in Notion, and the visitor
+// should not see an error.
 
 const notion = new Client({
   auth: process.env.NOTION_TOKEN,
@@ -17,6 +24,10 @@ const notion = new Client({
 
 const LEADS_DB_ID = process.env.NOTION_LEADS_DB_ID
 const NEWSLETTER_DB_ID = process.env.NOTION_NEWSLETTER_DB_ID
+// A byte-order mark or stray whitespace in either value would break the auth
+// header and the form URL, so both are stripped before use.
+const KIT_API_KEY = process.env.KIT_API_KEY?.replace(/^\uFEFF/, '').trim()
+const KIT_FORM_ID = process.env.KIT_FORM_ID?.replace(/^\uFEFF/, '').trim()
 
 const RATE_LIMIT_MS = 60 * 1000
 const lastHitByIp = new Map<string, number>()
@@ -27,6 +38,38 @@ function clientIp(req: NextRequest): string {
     req.headers.get('x-real-ip') ||
     'unknown'
   )
+}
+
+async function addToKit(email: string): Promise<void> {
+  if (!KIT_API_KEY) return
+
+  const headers = {
+    'Content-Type': 'application/json',
+    'X-Kit-Api-Key': KIT_API_KEY,
+  }
+
+  const created = await fetch('https://api.kit.com/v4/subscribers', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ email_address: email }),
+  })
+
+  if (!created.ok) {
+    throw new Error(`Kit create responded ${created.status}`)
+  }
+
+  if (!KIT_FORM_ID) return
+
+  // Kit only adds an existing subscriber to a form, so this comes second.
+  const added = await fetch(`https://api.kit.com/v4/forms/${KIT_FORM_ID}/subscribers`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ email_address: email }),
+  })
+
+  if (!added.ok) {
+    throw new Error(`Kit form add responded ${added.status}`)
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -103,6 +146,12 @@ export async function POST(req: NextRequest) {
           Status: { select: { name: 'New' } },
         },
       })
+    }
+
+    try {
+      await addToKit(cleanEmail)
+    } catch (error) {
+      console.error('Kit subscriber sync failed:', error)
     }
 
     return NextResponse.json({
