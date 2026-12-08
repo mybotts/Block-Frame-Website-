@@ -82,7 +82,6 @@ export default function WorkCard({
           </span>
           <span className="work-tile-label">
             <span className="work-tile-meta">{meta}</span>
-            <span className="work-tile-name">{item.title}</span>
           </span>
         </button>
       </article>

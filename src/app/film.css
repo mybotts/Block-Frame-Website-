@@ -832,7 +832,7 @@ html.lenis body {
   right: 0;
   bottom: 0;
   z-index: 2;
-  padding: 52px 18px 18px;
+  padding: 34px 18px 18px;
   background: linear-gradient(0deg, rgba(4, 6, 8, 0.88), transparent);
   color: #ffffff;
 }
@@ -843,13 +843,6 @@ html.lenis body {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
-}
-.film-poster-meta h3 {
-  margin: 7px 0 0;
-  font-size: 21px;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  color: #ffffff;
 }
 .film-work-note-wrap {
   padding: 0 0 90px;

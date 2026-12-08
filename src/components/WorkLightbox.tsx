@@ -127,8 +127,7 @@ export default function WorkLightbox({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-lg font-bold text-white sm:text-xl">{item.title}</h2>
-            <p className="mt-1 text-xs uppercase tracking-[0.14em] text-white/70">{meta}</p>
+            <p className="text-xs uppercase tracking-[0.14em] text-white/70">{meta}</p>
           </div>
           <button
             type="button"

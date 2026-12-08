@@ -58,7 +58,6 @@ export default function ReelPoster({
           <span className="film-poster-play" aria-hidden="true" />
           <span className="film-poster-meta">
             <small>{meta}</small>
-            <h3>{item.title}</h3>
           </span>
         </button>
       </article>

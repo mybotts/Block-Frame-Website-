@@ -1347,13 +1347,6 @@
   pointer-events: none;
 }
 
-.work-tile-name {
-  font-size: 0.95rem;
-  font-weight: 650;
-  line-height: 1.25;
-  color: #ffffff;
-}
-
 .work-tile-meta {
   font-size: 0.66rem;
   font-weight: 650;

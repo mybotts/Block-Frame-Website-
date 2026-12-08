@@ -81,6 +81,46 @@ export const workItems: WorkItem[] = [
     duration: "0:45",
   },
   {
+    id: "clip-know-how-to-lose",
+    title: "Know How to Lose",
+    lane: "short-form",
+    kind: "client",
+    src: "/work/clips/know-how-to-lose.mp4",
+    poster: "/work/posters/know-how-to-lose.jpg",
+    aspect: "9:16",
+    duration: "0:28",
+  },
+  {
+    id: "clip-elicitation",
+    title: "Elicitation",
+    lane: "short-form",
+    kind: "client",
+    src: "/work/clips/elicitation.mp4",
+    poster: "/work/posters/elicitation.jpg",
+    aspect: "9:16",
+    duration: "0:44",
+  },
+  {
+    id: "clip-not-here-to-scare-you",
+    title: "Not Here to Scare You",
+    lane: "short-form",
+    kind: "client",
+    src: "/work/clips/not-here-to-scare-you.mp4",
+    poster: "/work/posters/not-here-to-scare-you.jpg",
+    aspect: "9:16",
+    duration: "0:31",
+  },
+  {
+    id: "clip-not-wrong-on-you",
+    title: "Not Wrong on You",
+    lane: "short-form",
+    kind: "client",
+    src: "/work/clips/not-wrong-on-you.mp4",
+    poster: "/work/posters/not-wrong-on-you.jpg",
+    aspect: "9:16",
+    duration: "0:28",
+  },
+  {
     id: "ad-sola-mirror",
     title: "Skincare ad, hook A: Mirror",
     lane: "ads",
@@ -114,8 +154,8 @@ export const workItems: WorkItem[] = [
   },
 ];
 
-/** At most two samples per lane, everywhere they are listed. */
-export const MAX_PER_LANE = 2;
+/** At most six samples per lane, everywhere they are listed. */
+export const MAX_PER_LANE = 6;
 
 export const itemsByLane = (lane: WorkLane, limit: number = MAX_PER_LANE): WorkItem[] =>
   workItems.filter((item) => item.lane === lane).slice(0, limit);
