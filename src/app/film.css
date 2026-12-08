@@ -565,6 +565,9 @@ html.lenis body {
   width: min(560px, 100%);
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  /* The frame reshapes from 16:9 to 9:16, so its own text has to follow its
+     width instead of the viewport. cqw resolves against this frame. */
+  container-type: inline-size;
   border: 1.5px solid var(--film-amber);
   border-radius: 8px;
   background: linear-gradient(160deg, var(--color-surface-light), var(--color-surface));
@@ -577,6 +580,7 @@ html.lenis body {
   left: 14px;
   font-family: var(--film-mono);
   font-size: 12px;
+  font-size: clamp(10px, 7cqw, 12px);
   letter-spacing: 0.14em;
   color: var(--film-amber);
 }
@@ -589,6 +593,7 @@ html.lenis body {
   gap: 7px;
   font-family: var(--film-mono);
   font-size: 11px;
+  font-size: clamp(9px, 6.5cqw, 11px);
   letter-spacing: 0.14em;
   color: var(--film-rec);
 }
@@ -611,18 +616,27 @@ html.lenis body {
   display: grid;
   place-items: center;
   padding: 34px;
+  /* Top padding stays clear of the format and REC labels; the sides shrink
+     with the frame so a 9:16 cut still has room for the word. */
+  padding: 34px clamp(12px, 6cqw, 34px) clamp(16px, 5cqw, 34px);
   text-align: center;
+}
+.film-lane-frame .film-inner > div {
+  max-width: 100%;
 }
 .film-lane-frame .film-glyph {
   font-size: clamp(40px, 6vw, 76px);
+  font-size: min(76px, 22cqw);
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 0.95;
 }
 .film-lane-frame .film-sub {
   margin-top: 14px;
+  margin-top: clamp(8px, 4cqw, 14px);
   font-family: var(--film-mono);
   font-size: 11.5px;
+  font-size: clamp(9.5px, 6.4cqw, 11.5px);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
