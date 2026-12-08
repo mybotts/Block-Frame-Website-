@@ -5,14 +5,23 @@ import { lanes } from "@/lib/work";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function QuoteForm() {
+export default function QuoteForm({
+  lane: laneProp,
+  onLaneChange,
+}: {
+  /** Lane picked elsewhere on the page, for example from a lane card. */
+  lane?: string;
+  onLaneChange?: (value: string) => void;
+} = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [laneState, setLaneState] = useState("");
+  const lane = laneProp ?? laneState;
+  const setLane = onLaneChange ?? setLaneState;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     workspace: "",
-    lane: "",
     message: "",
   });
 
@@ -44,7 +53,7 @@ export default function QuoteForm() {
 
     const form = e.currentTarget;
     const honeypot = (form.elements.namedItem("_hp") as HTMLInputElement | null)?.value ?? "";
-    const laneLine = formData.lane ? `Lane: ${formData.lane}\n\n` : "";
+    const laneLine = lane ? `Lane: ${lane}\n\n` : "";
 
     try {
       const res = await fetch("/api/leads", {
@@ -61,7 +70,8 @@ export default function QuoteForm() {
 
       if (res.ok) {
         setStatus("sent");
-        setFormData({ name: "", email: "", workspace: "", lane: "", message: "" });
+        setFormData({ name: "", email: "", workspace: "", message: "" });
+        setLane("");
       } else {
         setStatus("error");
         setError("That did not go through. Try again, or email contact@blockframe.cloud.");
@@ -137,8 +147,8 @@ export default function QuoteForm() {
           Lane
           <select
             className="vf-input"
-            value={formData.lane}
-            onChange={(e) => setFormData({ ...formData, lane: e.target.value })}
+            value={lane}
+            onChange={(e) => setLane(e.target.value)}
           >
             <option value="">Not sure yet</option>
             {lanes.map((lane) => (
