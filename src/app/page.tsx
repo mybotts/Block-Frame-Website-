@@ -8,10 +8,10 @@ import { homeItems, itemsByLane, lanes, stageItems } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "BlockFrame Labs | Video Editing Studio",
+    absolute: "BlockFrame Labs | Video Editing Agency",
   },
   description:
-    "BlockFrame Labs is a video editing studio. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
+    "BlockFrame Labs is a video editing agency. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
   alternates: {
     canonical: "https://www.blockframe.cloud/",
     types: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "BlockFrame Labs | Video Editing Studio",
+    title: "BlockFrame Labs | Video Editing Agency",
     description:
       "One offer, four lanes. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
     url: "https://www.blockframe.cloud/",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: "/images/og-preview.png",
         width: 1200,
         height: 630,
-        alt: "BlockFrame Labs - Video Editing Studio",
+        alt: "BlockFrame Labs - Video Editing Agency",
       },
     ],
     locale: "en_US",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BlockFrame Labs | Video Editing Studio",
+    title: "BlockFrame Labs | Video Editing Agency",
     description:
       "One offer, four lanes. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
     images: ["/images/og-preview.png"],

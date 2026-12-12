@@ -566,7 +566,7 @@ export default function FilmHome({
           <div className="film-wrap">
             <div className="film-hero-copy" data-hero-copy>
               <p className="film-eyebrow" data-hero-eyebrow>
-                Video editing studio
+                Video editing agency
               </p>
               <h1 className="film-h1">
                 <span className="film-line-mask">

@@ -71,7 +71,7 @@ export async function GET() {
     sections.push(
       "## About",
       "",
-      `- [BlockFrame Labs](${BASE_URL}) — Video editing studio (long-form, short-form, ads, motion graphics) alongside practical AI systems and web engineering.`,
+      `- [BlockFrame Labs](${BASE_URL}) — Video editing agency (long-form, short-form, ads, motion graphics) alongside practical AI systems and web engineering.`,
       `- [Video Work Showcase](${BASE_URL}/work) — Client work and labelled spec cuts across four lanes.`,
       `- [Blog OS product](${BASE_URL}/marketplace/products/blog-os-automated-notion-cms) — the system that runs this blog.`,
       ""

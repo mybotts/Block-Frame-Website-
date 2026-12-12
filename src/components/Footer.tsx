@@ -93,7 +93,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-5 text-sm leading-6 text-text-secondary">
-              A video editing studio. Long-form, short-form, ads, and motion graphics, cut for the person
+              A video editing agency. Long-form, short-form, ads, and motion graphics, cut for the person
               who has to watch them.
             </p>
           </div>

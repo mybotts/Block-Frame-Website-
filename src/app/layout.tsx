@@ -17,13 +17,13 @@ const lora = Lora({
 
 export const metadata: Metadata = {
   title: {
-    default: "BlockFrame Labs | Video Editing Studio",
+    default: "BlockFrame Labs | Video Editing Agency",
     template: "%s | BlockFrame Labs",
   },
   description:
-    "BlockFrame Labs is a video editing studio. Long-form, short-form, ads, and motion graphics, alongside practical AI systems and web engineering.",
+    "BlockFrame Labs is a video editing agency. Long-form, short-form, ads, and motion graphics, alongside practical AI systems and web engineering.",
   keywords: [
-    "Video editing studio",
+    "Video editing agency",
     "Long-form video editing",
     "Short-form video editing",
     "DTC video ads",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "BlockFrame Labs | Video Editing Studio",
+    title: "BlockFrame Labs | Video Editing Agency",
     description:
       "One offer, four lanes. Long-form, short-form, ads, and motion graphics, built to hold attention and move the viewer to the next step.",
     url: "https://www.blockframe.cloud",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
         url: "/images/og-preview.png",
         width: 1200,
         height: 630,
-        alt: "BlockFrame Labs - Video Editing Studio"
+        alt: "BlockFrame Labs - Video Editing Agency"
       }
     ],
     locale: "en_US",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BlockFrame Labs | Video Editing Studio",
+    title: "BlockFrame Labs | Video Editing Agency",
     description:
       "One offer, four lanes. Long-form, short-form, ads, and motion graphics, built to hold attention and move the viewer to the next step.",
     images: ["/images/og-preview.png"],
@@ -84,7 +84,7 @@ export default function RootLayout({
     "@id": "https://www.blockframe.cloud/#organization",
     name: "BlockFrame Labs",
     description:
-      "Video editing studio for long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
+      "Video editing agency for long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
     url: "https://www.blockframe.cloud",
     logo: "https://www.blockframe.cloud/images/logo.png",
     email: "contact@blockframe.cloud",
@@ -121,7 +121,7 @@ export default function RootLayout({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Video Editing Studio"
+            name: "Video Editing Agency"
           }
         },
         {
