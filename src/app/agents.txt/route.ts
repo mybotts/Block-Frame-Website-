@@ -50,7 +50,7 @@ export async function GET() {
       "## Organization Identity",
       "- @id: https://www.blockframe.cloud/#organization",
       "- name: BlockFrame Labs",
-      "- description: Video editing studio for long-form, short-form, ads, and motion graphics, alongside practical AI systems and web engineering.",
+      "- description: Video editing studio for long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
       "- url: https://www.blockframe.cloud",
       "- logo: https://www.blockframe.cloud/images/logo.png",
       "- email: contact@blockframe.cloud",
