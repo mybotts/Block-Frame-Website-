@@ -152,6 +152,36 @@ export const workItems: WorkItem[] = [
     aspect: "16:9",
     duration: "0:15",
   },
+  {
+    id: "motion-kiln",
+    title: "Kiln, product film",
+    lane: "motion-graphics",
+    kind: "spec",
+    src: "/work/motion/kiln-film.mp4",
+    poster: "/work/posters/kiln-film.jpg",
+    aspect: "16:9",
+    duration: "0:20",
+  },
+  {
+    id: "motion-loonen",
+    title: "Loonen, brand film",
+    lane: "motion-graphics",
+    kind: "spec",
+    src: "/work/motion/loonen-film.mp4",
+    poster: "/work/posters/loonen-film.jpg",
+    aspect: "16:9",
+    duration: "0:20",
+  },
+  {
+    id: "motion-tokenpocket",
+    title: "Token Pocket, product commercial",
+    lane: "motion-graphics",
+    kind: "spec",
+    src: "/work/motion/tokenpocket-commercial.mp4",
+    poster: "/work/posters/tokenpocket-commercial.jpg",
+    aspect: "16:9",
+    duration: "0:18",
+  },
 ];
 
 /** At most six samples per lane, everywhere they are listed. */
