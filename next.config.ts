@@ -18,6 +18,20 @@ const nextConfig: NextConfig = {
         destination: "/blog/why-ai-still-fails-on-real-genomes-after-alphafold",
         permanent: true,
       },
+      // Studio-grade guide lives with "for free" in the slug; the shorter
+      // URL still gets hits and 404s.
+      {
+        source: "/blog/how-to-make-a-short-that-looks-studio-grade",
+        destination: "/blog/how-to-make-a-short-that-looks-studio-grade-for-free",
+        permanent: true,
+      },
+      // Fable 5 router post is gone from Notion but still earns search
+      // impressions; send that traffic to the model routing guide.
+      {
+        source: "/blog/fable-5-did-not-get-weaker-the-router-got-quieter",
+        destination: "/blog/model-routing-is-a-pricing-decision-wearing-a-classifier",
+        permanent: true,
+      },
     ];
   },
   images: {
