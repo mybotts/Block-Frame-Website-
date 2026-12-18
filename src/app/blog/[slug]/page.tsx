@@ -6,7 +6,8 @@ import { CONTENT_TEAM_NAME, BASE_URL, looksLikeUuid, postPath, postSlug, categor
 import { getPostThumbnail, absoluteImageUrl, wordCount, readingTimeMinutes, getTableOfContents } from "@/lib/postView";
 import PostArticle from "./PostArticle";
 
-export const revalidate = 300;
+// Daily regeneration. Bot traffic at 300s burned the Vercel free ISR write quota.
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ slug: string }> };
 
