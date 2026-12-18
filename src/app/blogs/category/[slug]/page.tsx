@@ -18,7 +18,8 @@ import { categoryName, postPath } from "@/lib/slug";
 
 const BASE_URL = "https://www.blockframe.cloud";
 
-export const revalidate = 300;
+// Hourly regeneration. Bot traffic at 300s burned the Vercel free ISR write quota.
+export const revalidate = 3600;
 
 type Props = { params: Promise<{ slug: string }> };
 
