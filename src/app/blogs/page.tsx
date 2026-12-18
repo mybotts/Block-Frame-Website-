@@ -24,7 +24,8 @@ import {
 import { postPath } from "@/lib/slug";
 import { readingTimeMinutes } from "@/lib/postView";
 
-export const revalidate = 300;
+// Hourly regeneration. Bot traffic at 300s burned the Vercel free ISR write quota.
+export const revalidate = 3600;
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.blockframe.cloud";
 
