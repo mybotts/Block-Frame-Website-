@@ -8,10 +8,10 @@ import { homeItems, itemsByLane, lanes, stageItems } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "BlockFrame Labs | Video Editing Agency",
+    absolute: "Short-Form and Ad Video Editing Agency | BlockFrame Labs",
   },
   description:
-    "BlockFrame Labs is a video editing agency. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
+    "BlockFrame Labs cuts short-form, ads, long-form and motion graphics that hold attention and move viewers to the next step. See the work, then tell us what needs cutting.",
   alternates: {
     canonical: "https://www.blockframe.cloud/",
     types: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "BlockFrame Labs | Video Editing Agency",
+    title: "Short-Form and Ad Video Editing Agency | BlockFrame Labs",
     description:
       "One offer, four lanes. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
     url: "https://www.blockframe.cloud/",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BlockFrame Labs | Video Editing Agency",
+    title: "Short-Form and Ad Video Editing Agency | BlockFrame Labs",
     description:
       "One offer, four lanes. Long-form, short-form, ads, and motion graphics, cut to hold attention and move the viewer to the next step.",
     images: ["/images/og-preview.png"],
