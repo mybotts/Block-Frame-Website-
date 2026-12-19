@@ -714,7 +714,7 @@ export default function FilmHome({
                 Selected work
               </h2>
               <p className="film-lede">
-                Client work and spec work, labelled. Keep scrolling and the reel runs.
+                Keep scrolling and the reel runs.
               </p>
             </div>
             <Link href="/work" className="film-btn">
