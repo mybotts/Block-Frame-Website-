@@ -72,9 +72,6 @@ export default function WorkCard({
             <source src={item.src} type="video/mp4" />
           </video>
           <span className="work-tile-shade" aria-hidden="true" />
-          <span className="work-tile-badge" data-kind={item.kind}>
-            {item.kind === "client" ? "Client work" : "Spec"}
-          </span>
           <span className="work-tile-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
               <path d="M8 5.5v13l11-6.5-11-6.5z" />
