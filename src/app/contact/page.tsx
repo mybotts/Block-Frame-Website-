@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import QuoteForm from "@/components/QuoteForm";
 import Faq from "@/components/Faq";
 import Reveal, { SplitText } from "@/components/Reveal";
+import EmailLink from "@/components/EmailLink";
 import { faqItems } from "@/lib/faq";
 
 export const metadata: Metadata = {
@@ -82,12 +83,11 @@ export default function ContactPage() {
                 Email works if you already know what you need.
               </Reveal>
               <Reveal as="p" delay={120} className="mt-6">
-                <a
+                <EmailLink
                   href="mailto:contact@blockframe.cloud"
                   className="text-lg font-semibold text-primary-light"
-                >
-                  contact@blockframe.cloud
-                </a>
+                  innerHtml="contact@blockframe.cloud"
+                />
               </Reveal>
               <Reveal as="p" delay={180} className="mt-8">
                 <a

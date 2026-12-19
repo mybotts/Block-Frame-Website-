@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import QuoteModal from "@/components/QuoteModal";
+import EmailLink from "@/components/EmailLink";
 
 const calendlyHref = "https://calendly.com/blockframemedia/30min";
 
@@ -56,12 +57,11 @@ export default function Footer() {
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-text-primary md:text-5xl">
               Ready to start?
             </h2>
-            <a
+            <EmailLink
               href="mailto:contact@blockframe.cloud"
               className="mt-5 inline-block break-all text-xl font-bold text-primary-light transition hover:opacity-80 md:text-3xl"
-            >
-              contact@blockframe.cloud
-            </a>
+              innerHtml="contact@blockframe.cloud"
+            />
           </div>
           <div className="flex flex-wrap gap-3">
             <QuoteModal />

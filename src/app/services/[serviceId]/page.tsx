@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import PremiumBackground from "@/components/PremiumBackground";
 import Footer from "@/components/Footer";
+import EmailLink from "@/components/EmailLink";
 import { services } from "@/lib/data";
 
 type Props = {
@@ -201,9 +202,11 @@ export default async function ServicePage({ params }: Props) {
                 <a href={callHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center bg-text-primary px-7 text-sm font-semibold text-background transition hover:opacity-85">
                   Book a Call
                 </a>
-                <a href={emailHref} className="inline-flex min-h-14 items-center justify-center border border-border px-7 text-sm font-semibold text-text-primary transition hover:bg-surface-light">
-                  Start by Email
-                </a>
+                <EmailLink
+                  href={emailHref}
+                  className="inline-flex min-h-14 items-center justify-center border border-border px-7 text-sm font-semibold text-text-primary transition hover:bg-surface-light"
+                  innerHtml="Start by Email"
+                />
               </div>
             </div>
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import EmailLink from "@/components/EmailLink";
 
 export type ResumeRole = "all" | "video" | "community" | "discord" | "ai";
 
@@ -638,7 +639,12 @@ ${activeData.certifications.map((c) => `- ${c}`).join("\n")}
         {/* Modal Footer */}
         <div className="p-4 bg-surface/80 border-t border-card-border flex flex-wrap items-center justify-between gap-3 text-xs flex-shrink-0">
           <span className="text-text-muted font-mono">
-            Need custom contract terms or an NDA? Email <a href="mailto:contactsergeo@gmail.com" className="text-primary-light hover:underline font-semibold">contactsergeo@gmail.com</a>
+            Need custom contract terms or an NDA? Email{" "}
+            <EmailLink
+              href="mailto:contactsergeo@gmail.com"
+              className="text-primary-light hover:underline font-semibold"
+              innerHtml="contactsergeo@gmail.com"
+            />
           </span>
           <div className="flex items-center gap-3">
             <button

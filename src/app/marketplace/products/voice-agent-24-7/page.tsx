@@ -5,6 +5,7 @@ import Navigation from "@/components/Navigation";
 import PremiumBackground from "@/components/PremiumBackground";
 import Footer from "@/components/Footer";
 import ShareButton from "@/components/ShareButton";
+import EmailLink from "@/components/EmailLink";
 import { marketplaceProducts } from "@/lib/data";
 
 const product = marketplaceProducts.find((item) => item.id === "voice-agent-24-7")!;
@@ -145,9 +146,11 @@ export default function VoiceAgent247Page() {
                 <a href={callHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center bg-text-primary px-6 text-sm font-semibold text-background transition hover:opacity-85">
                   Book a Call
                 </a>
-                <a href={emailHref} className="inline-flex min-h-12 items-center justify-center border border-border px-6 text-sm font-semibold text-text-primary transition hover:border-primary-light hover:text-primary-light">
-                  Start by Email
-                </a>
+                <EmailLink
+                  href={emailHref}
+                  className="inline-flex min-h-12 items-center justify-center border border-border px-6 text-sm font-semibold text-text-primary transition hover:border-primary-light hover:text-primary-light"
+                  innerHtml="Start by Email"
+                />
               </div>
 
               <p className="mt-4 text-sm text-text-secondary">
@@ -228,9 +231,11 @@ export default function VoiceAgent247Page() {
               <a href={callHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center bg-text-primary px-6 text-sm font-semibold text-background transition hover:opacity-85">
                 Book a Call
               </a>
-              <a href={emailHref} className="inline-flex min-h-12 items-center justify-center border border-border px-6 text-sm font-semibold text-text-primary transition hover:border-primary-light hover:text-primary-light">
-                Start by Email
-              </a>
+              <EmailLink
+                href={emailHref}
+                className="inline-flex min-h-12 items-center justify-center border border-border px-6 text-sm font-semibold text-text-primary transition hover:border-primary-light hover:text-primary-light"
+                innerHtml="Start by Email"
+              />
             </div>
           </section>
         </div>

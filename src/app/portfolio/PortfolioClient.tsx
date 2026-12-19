@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ToolLogo from "./ToolLogo";
 import TailoredResumeModal, { ResumeRole } from "./TailoredResumeModal";
+import EmailLink from "@/components/EmailLink";
 
 const calendlyHref = "https://calendly.com/blockframemedia/30min";
 const emailHref = "mailto:contactsergeo@gmail.com?subject=Project%20or%20Work%20Inquiry%20for%20Sergeo";
@@ -379,12 +380,11 @@ export default function PortfolioClient() {
                   <span>Schedule a Call</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a
+                <EmailLink
                   href={emailHref}
                   className="w-full inline-flex items-center justify-center gap-2 rounded border border-card-border bg-surface px-4 py-2.5 text-xs font-medium text-text-secondary transition hover:bg-surface-light hover:text-text-primary"
-                >
-                  <span>Email Direct</span>
-                </a>
+                  innerHtml="<span>Email Direct</span>"
+                />
                 <button
                   type="button"
                   onClick={() => {
@@ -2423,12 +2423,11 @@ export default function PortfolioClient() {
                     <span>Schedule a 30-Min Call</span>
                     <span aria-hidden="true">&rarr;</span>
                   </a>
-                  <a
+                  <EmailLink
                     href={emailHref}
                     className="inline-flex items-center gap-2 rounded border border-card-border bg-surface px-6 py-3.5 text-sm font-medium text-text-secondary transition hover:bg-surface-light hover:text-text-primary"
-                  >
-                    <span>Email Me Directly</span>
-                  </a>
+                    innerHtml="<span>Email Me Directly</span>"
+                  />
                   <a
                     href={groplyRepoHref}
                     target="_blank"
