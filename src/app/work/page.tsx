@@ -9,7 +9,7 @@ import { itemsByLane, lanes, workItems } from "@/lib/work";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Video work from BlockFrame Labs: ads, short-form, long-form, and motion graphics. Client work and labelled spec work.",
+    "Video work from BlockFrame Labs: ads, short-form, long-form, and motion graphics, cut to hold attention.",
   alternates: {
     canonical: "https://www.blockframe.cloud/work",
     types: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Work | BlockFrame Labs",
     description:
-      "Video work from BlockFrame Labs: ads, short-form, long-form, and motion graphics. Client work and labelled spec work.",
+      "Video work from BlockFrame Labs: ads, short-form, long-form, and motion graphics, cut to hold attention.",
     url: "https://www.blockframe.cloud/work",
     siteName: "BlockFrame Labs",
     images: [{ url: "/images/og-preview.png", width: 1200, height: 630, alt: "BlockFrame Labs Video Work" }],
@@ -44,7 +44,7 @@ const workVideoListSchema = {
     item: {
       "@type": "VideoObject",
       name: item.title,
-      description: `${item.lane} (${item.kind} work)${item.note ? " — " + item.note : ""}`,
+      description: `${item.lane}${item.note ? ": " + item.note : ""}`,
       contentUrl: `https://www.blockframe.cloud${item.src}`,
       thumbnailUrl: item.poster
         ? `https://www.blockframe.cloud${item.poster}`
@@ -74,8 +74,8 @@ export default function WorkPage() {
             className="mt-4 text-5xl font-extrabold tracking-tight text-text-primary md:text-6xl"
           />
           <Reveal as="p" delay={120} className="mt-6 text-lg leading-8 text-text-secondary">
-            Client work and spec work, labelled. Spec work was made to show the cut, not
-            for a paying client.
+            Every cut here plays in full. Pick a lane, watch the work, then tell us
+            what needs cutting.
           </Reveal>
           <Reveal delay={180}>
             <nav aria-label="Lanes" className="mt-8 flex flex-wrap gap-3">
