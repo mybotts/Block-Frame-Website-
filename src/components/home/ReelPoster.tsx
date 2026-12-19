@@ -49,9 +49,6 @@ export default function ReelPoster({
               />
             ) : null}
           </span>
-          <span className="film-poster-tag" data-kind={item.kind}>
-            {item.kind === "client" ? "Client work" : "Spec"}
-          </span>
           <span className="film-poster-wm" aria-hidden="true">
             BlockFrame Labs
           </span>
