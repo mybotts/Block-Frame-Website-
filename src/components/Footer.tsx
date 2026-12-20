@@ -15,6 +15,7 @@ const columns = [
     { label: "Ads", href: "/work#ads" },
     { label: "Motion graphics", href: "/work#motion-graphics" },
     { label: "Motion design", href: "/motion-design" },
+    { label: "Case briefs", href: "/work/case-studies" },
     { label: "Process", href: "/#process" },
   ],
   [

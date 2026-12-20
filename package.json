@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test:quote": "tsc --module commonjs --target es2022 --moduleResolution node10 --esModuleInterop --skipLibCheck --outDir .test-out tests/quote-flow.test.ts && node --test .test-out/tests/quote-flow.test.js",
     "test:brief": "tsc --module commonjs --target es2022 --moduleResolution node10 --esModuleInterop --skipLibCheck --outDir .test-out tests/brief.test.ts && node --test .test-out/tests/brief.test.js",
-    "test": "npm run test:quote && npm run test:brief"
+    "test:cases": "tsc --module commonjs --target es2022 --moduleResolution node10 --esModuleInterop --skipLibCheck --outDir .test-out tests/case-studies.test.ts && node --test .test-out/tests/case-studies.test.js",
+    "test": "npm run test:quote && npm run test:brief && npm run test:cases"
   },
   "dependencies": {
     "@notionhq/client": "^2.2.14",

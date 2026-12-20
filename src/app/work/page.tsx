@@ -86,6 +86,11 @@ export default function WorkPage() {
               ))}
             </nav>
           </Reveal>
+          <Reveal delay={240} className="mt-6">
+            <Link href="/work/case-studies" className="vf-btn-ghost">
+              Read the case briefs
+            </Link>
+          </Reveal>
         </header>
 
         {lanes.map((lane) => {

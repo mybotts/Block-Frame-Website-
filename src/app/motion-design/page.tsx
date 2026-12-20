@@ -136,6 +136,11 @@ export default function MotionDesignPage() {
               ))}
             </nav>
           </Reveal>
+          <Reveal delay={300} className="mt-6">
+            <Link href="/work/case-studies" className="text-sm font-semibold text-primary-light">
+              Read how the motion films were built
+            </Link>
+          </Reveal>
         </header>
 
         {motionCategories.map((category) => {

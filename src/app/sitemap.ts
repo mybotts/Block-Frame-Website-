@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/work",
     "/motion-design",
     "/brief",
+    "/work/case-studies",
     "/portfolio",
     "/blogs",
     "/videos",
@@ -41,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ? 1.0
         : route === "/work"
           ? 0.95
-          : route === "/motion-design" || route === "/brief"
+          : route === "/motion-design" || route === "/brief" || route === "/work/case-studies"
             ? 0.85
             : route === "/portfolio"
             ? 0.9
