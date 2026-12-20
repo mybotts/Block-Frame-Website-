@@ -6,6 +6,8 @@ import type Lenis from "lenis";
 import QuoteForm from "@/components/QuoteForm";
 import QuoteModal from "@/components/QuoteModal";
 import Stage3D from "@/components/Stage3D";
+import Showreel from "@/components/home/Showreel";
+import { showreel } from "@/lib/showreel";
 import ReelPoster from "@/components/home/ReelPoster";
 import type { FaqItem } from "@/components/Faq";
 import type { Lane, WorkItem } from "@/lib/work";
@@ -97,6 +99,7 @@ export default function FilmHome({
   const headRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLSpanElement>(null);
   const [lane, setLane] = useState("");
+  const [reelOpen, setReelOpen] = useState(false);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -586,6 +589,15 @@ export default function FilmHome({
               </p>
               <div className="film-hero-cta" data-hero-fade>
                 <QuoteModal className="film-btn amber" />
+                <button
+                  type="button"
+                  className="film-btn film-btn-play"
+                  onClick={() => setReelOpen(true)}
+                  aria-label="Play the showreel"
+                >
+                  <span className="film-play-icon" aria-hidden="true" />
+                  Play showreel
+                </button>
                 <Link href="/work" className="film-btn">
                   See the work
                 </Link>
@@ -597,7 +609,7 @@ export default function FilmHome({
             </div>
 
             <div className="film-stage" data-stage>
-              <Stage3D items={stageItems} />
+              <Showreel reel={showreel} open={reelOpen} onOpenChange={setReelOpen} />
             </div>
           </div>
         </section>
@@ -743,10 +755,27 @@ export default function FilmHome({
           </div>
         ) : null}
 
-        {/* ================= SCENE 04 · PROCESS ================= */}
-        <section className="film-process" id="process" data-scene="Scene 04 · Process" data-process>
+        {/* ================= SCENE 04 · GALLERY (3D) ================= */}
+        <section className="film-gallery" id="gallery" data-scene="Scene 04 · In 3D">
           <div className="film-wrap">
             <span className="film-scene-tag">Scene 04</span>
+            <p className="film-eyebrow">In 3D</p>
+            <h2 className="film-h2" data-reveal>
+              Turn the work in your hand.
+            </h2>
+            <p className="film-lede">
+              Drag a frame to turn the gallery, and click one to play that cut with sound.
+            </p>
+            <div className="film-gallery-stage">
+              <Stage3D items={stageItems} />
+            </div>
+          </div>
+        </section>
+
+        {/* ================= SCENE 05 · PROCESS ================= */}
+        <section className="film-process" id="process" data-scene="Scene 05 · Process" data-process>
+          <div className="film-wrap">
+            <span className="film-scene-tag">Scene 05</span>
             <p className="film-eyebrow">How it works</p>
             <h2 className="film-h2" data-reveal>
               Brief, cut, notes, delivery.
@@ -789,10 +818,10 @@ export default function FilmHome({
         </section>
 
         {/* ================= SCENE 05 · FAQ ================= */}
-        <section className="film-faq" id="faq" data-scene="Scene 05 · FAQ">
+        <section className="film-faq" id="faq" data-scene="Scene 06 · FAQ">
           <div className="film-wrap film-faq-grid">
             <div>
-              <span className="film-scene-tag">Scene 05</span>
+              <span className="film-scene-tag">Scene 06</span>
               <p className="film-eyebrow">FAQ</p>
               <h2 className="film-h2" data-reveal>
                 Questions buyers ask.
@@ -818,10 +847,10 @@ export default function FilmHome({
         </section>
 
         {/* ================= SCENE 06 · QUOTE ================= */}
-        <section className="film-quote" id="quote" data-scene="Scene 06 · Quote">
+        <section className="film-quote" id="quote" data-scene="Scene 07 · Quote">
           <div className="film-wrap film-quote-grid">
             <div>
-              <span className="film-scene-tag">Scene 06 · Final frame</span>
+              <span className="film-scene-tag">Scene 07 · Final frame</span>
               <p className="film-eyebrow">Quote</p>
               <h2 className="film-h2" data-reveal>
                 Tell us what needs cutting.
