@@ -2,22 +2,31 @@
 
 import { useState } from "react";
 import { lanes } from "@/lib/work";
+import { buildLeadPayload, validateQuote, type QuoteReference } from "@/lib/quote";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export default function QuoteForm({
   lane: laneProp,
   onLaneChange,
+  reference: referenceProp,
+  onReferenceChange,
 }: {
   /** Lane picked elsewhere on the page, for example from a lane card. */
   lane?: string;
   onLaneChange?: (value: string) => void;
+  /** Film picked elsewhere, for example from the video player. */
+  reference?: QuoteReference | null;
+  onReferenceChange?: (value: QuoteReference | null) => void;
 } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [laneState, setLaneState] = useState("");
   const lane = laneProp ?? laneState;
   const setLane = onLaneChange ?? setLaneState;
+  const [referenceState, setReferenceState] = useState<QuoteReference | null>(referenceProp ?? null);
+  const reference = onReferenceChange ? referenceProp ?? null : referenceState;
+  const setReference = onReferenceChange ?? setReferenceState;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -25,27 +34,24 @@ export default function QuoteForm({
     message: "",
   });
 
+  const updateReference = (patch: Partial<QuoteReference>) => {
+    if (!reference) return;
+    setReference({ ...reference, ...patch });
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
 
-    const name = formData.name.trim();
-    const email = formData.email.trim();
-    const message = formData.message.trim();
-
-    if (!name) {
+    const validationError = validateQuote({
+      name: formData.name,
+      email: formData.email,
+      message: formData.message,
+      reference,
+    });
+    if (validationError) {
       setStatus("error");
-      setError("Please enter your name.");
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus("error");
-      setError("Please enter a valid email address.");
-      return;
-    }
-    if (!message) {
-      setStatus("error");
-      setError("Please tell us briefly what needs cutting and your deadline.");
+      setError(validationError);
       return;
     }
 
@@ -53,25 +59,29 @@ export default function QuoteForm({
 
     const form = e.currentTarget;
     const honeypot = (form.elements.namedItem("_hp") as HTMLInputElement | null)?.value ?? "";
-    const laneLine = lane ? `Lane: ${lane}\n\n` : "";
 
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          workspace: formData.workspace.trim(),
-          message: `${laneLine}${message}`,
-          _hp: honeypot,
-        }),
+        body: JSON.stringify(
+          buildLeadPayload({
+            name: formData.name,
+            email: formData.email,
+            workspace: formData.workspace,
+            message: formData.message,
+            lane,
+            reference,
+            honeypot,
+          })
+        ),
       });
 
       if (res.ok) {
         setStatus("sent");
         setFormData({ name: "", email: "", workspace: "", message: "" });
         setLane("");
+        setReference(null);
       } else {
         setStatus("error");
         setError("That did not go through. Try again, or email contact@blockframe.cloud.");
@@ -160,6 +170,45 @@ export default function QuoteForm({
           </select>
         </label>
       </div>
+
+      {reference ? (
+        <fieldset className="rounded-xl border border-border p-4">
+          <legend className="px-1 text-sm font-semibold text-text-primary">Reference film</legend>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="grid gap-2 text-sm font-medium text-text-secondary">
+              Reference title
+              <input
+                className="vf-input"
+                value={reference.title}
+                onChange={(e) => updateReference({ title: e.target.value })}
+              />
+            </label>
+            <label className="grid gap-2 text-sm font-medium text-text-secondary">
+              Reference link
+              <input
+                className="vf-input"
+                type="text"
+                inputMode="url"
+                value={reference.url}
+                onChange={(e) => updateReference({ url: e.target.value })}
+              />
+            </label>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="max-w-md text-xs leading-5 text-text-muted">
+              Sent with the request so the quote matches this cut. Edit it or clear it if it is not
+              the one you mean.
+            </p>
+            <button
+              type="button"
+              onClick={() => setReference(null)}
+              className="text-xs font-semibold text-text-secondary underline decoration-border-hover underline-offset-4 transition hover:text-text-primary"
+            >
+              Clear reference
+            </button>
+          </div>
+        </fieldset>
+      ) : null}
 
       <label className="grid gap-2 text-sm font-medium text-text-secondary">
         What needs cutting, and by when?
