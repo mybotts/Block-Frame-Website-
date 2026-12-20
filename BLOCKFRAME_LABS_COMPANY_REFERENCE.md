@@ -17,8 +17,9 @@ Everything in this section exists only on the local branch `feat/website-upgrade
 - **/motion-design:** new page with four categories that have real samples (product launches, brand films, kinetic type and logo animation, 3D and product renders). SaaS demos are handled as a private request in the copy, not an empty category. Service, BreadcrumbList and ItemList schema.
 - **/brief:** brief builder on fixed local rules (no AI calls, no prices). Type, length, deliverables, complexity, voiceover, deadline and footage produce an editable scope summary plus a direction and up to two real examples; the summary opens the quote form pre-filled with the lane and message.
 - **Video service pages:** `/services/saas-launch-videos`, `/services/commercial-editing`, `/services/youtube-editing`, `/services/ai-assisted-video` (unique copy, FAQs, examples, schema, sitemap). `/services/motion-graphics` and `/services/3d-animation` redirect to `/motion-design` (the second to `#3d`).
-- **Tests:** `npm test` runs `test:quote` (8 tests) and `test:brief` (5 tests) through `tsc` into `.test-out/` (gitignored). Browser checks used a mocked `/api/leads` fetch; no real enquiries were sent.
-- **Assets still missing (not invented):** approved final showreel edit and licensed music (preview uses source audio at hard cuts); cleared before/after pairs for comparison sections (kept off public pages); verified case study facts and outcomes (no clients or metrics invented).
+- **Case briefs (milestone 7):** `/work/case-studies` holds concise briefs for the four motion films (Kiln, Loonen, Token Pocket, tock logo animation): the challenge, the decisions, how the cut unfolds, and what was delivered. Each brief plays its film in full and carries the quote action. Every line describes what is on screen; no clients, metrics or prices are claimed (covered by a test). Linked from `/work`, `/motion-design`, the footer and the sitemap.
+- **Tests:** `npm test` runs `test:quote` (8), `test:brief` (5) and `test:cases` (3) through `tsc` into `.test-out/` (gitignored). Browser checks used a mocked `/api/leads` fetch; no real enquiries were sent.
+- **Still open / intentionally omitted:** approved final showreel edit and a licensed music bed (the preview uses each source clip's audio at hard cuts). Before/after comparisons do not apply to the motion films, which were built from scratch, and no cleared before/after pairs exist for other work, so comparison sections are not published. Case briefs carry no metrics because no verified outcomes are on record.
 
 ---
 
@@ -105,6 +106,7 @@ Interactive multi-disciplinary portfolio for **Sergeo Ndonwi** (`src/app/portfol
 | `/work` | Video Work Showcase | Filtered by 4 lanes (`#long-form`, `#short-form`, `#ads`, `#motion-graphics`), `VideoObject` list schema |
 | `/motion-design` | Motion design (branch preview) | Four categories with real samples, quote actions, Service + ItemList schema |
 | `/brief` | Brief builder (branch preview) | Local-rules scope summary, direction and examples; opens the quote form pre-filled |
+| `/work/case-studies` | Case briefs (branch preview) | Challenge, decisions, how it unfolds and delivered, for the four motion films |
 | `/contact` | Contact & FAQ | Direct email/Calendly, `QuoteForm`, `Faq` list, `FAQPage` JSON-LD |
 | `/marketplace/products` | Products & Skills | Expandable `Catalog.tsx` rows + filter chips (`marketplaceSkills` in `src/lib/catalog.ts`) |
 | `/marketplace/products/[slug]` | Product Detail Pages | Individual landing pages for the 4 flagship systems |
