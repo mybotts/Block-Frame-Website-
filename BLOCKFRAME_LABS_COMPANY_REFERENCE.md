@@ -1,10 +1,24 @@
 # BlockFrame Labs — Central Company & Website Reference
 
-**Last Updated:** 2026-12-07  
+**Last Updated:** 2026-12-20  
 **Audience:** All BlockFrame Labs cloud agents (e.g., Muse, Clawdbot), local coding agents (Claude Code, Codex, Cursor, Windsurf, OpenCode, Antigravity), and server/team agents (Daniel, Roy, Hans, Rex, SEO Consultant, Michael).  
 **Purpose:** Single authoritative source of truth for what BlockFrame Labs is, how the website works, brand voice and design rules, local folder paths, and safe workflow guidelines.
 
 > **Security Rule:** Never store API tokens, passwords, private keys, or `.env` values in this document or in Google Drive. Only secret variable *names* are documented here.
+
+---
+
+## 0. Preview on branch feat/website-upgrade (20 Dec 2026, NOT merged, NOT live)
+
+Everything in this section exists only on the local branch `feat/website-upgrade` in `D:\\BlockFrame\\website`, built from `3a9f893`. Nothing here is pushed or deployed. The live site is still `3a9f893`.
+
+- **Film to enquiry (every player):** `WorkLightbox` now carries "Get a quote for a similar project" in the header during playback and in an end card when a film finishes. It follows the selected film through Previous and Next, opens `QuoteDialog` with the Lane pre-set and an editable Reference title/link (plus a Clear reference action) built from a validated work item id (`src/lib/quote.ts`, `QuoteDialog.tsx`, `QuoteForm.tsx`). The lead message now carries `Lane:`, `Reference:`, `Reference ID:` lines.
+- **Showreel:** `/work/showreel/showreel-preview.mp4` is a 37 s preview cut (1920x1080, 9.4 MB) assembled from Token Pocket, the tock logo animation, Kiln and Loonen. The homepage hero stage now holds the showreel card (`Showreel` + `ShowreelPlayer`: poster only until clicked, full-screen overlay, native controls, Full screen button, no autoplay sound). A "Play showreel" button sits in the hero CTA row above the fold. The Stage3D gallery moved down to its own Scene 04 section (`#gallery`); Process, FAQ and Quote are now Scenes 05 to 07.
+- **/motion-design:** new page with four categories that have real samples (product launches, brand films, kinetic type and logo animation, 3D and product renders). SaaS demos are handled as a private request in the copy, not an empty category. Service, BreadcrumbList and ItemList schema.
+- **/brief:** brief builder on fixed local rules (no AI calls, no prices). Type, length, deliverables, complexity, voiceover, deadline and footage produce an editable scope summary plus a direction and up to two real examples; the summary opens the quote form pre-filled with the lane and message.
+- **Video service pages:** `/services/saas-launch-videos`, `/services/commercial-editing`, `/services/youtube-editing`, `/services/ai-assisted-video` (unique copy, FAQs, examples, schema, sitemap). `/services/motion-graphics` and `/services/3d-animation` redirect to `/motion-design` (the second to `#3d`).
+- **Tests:** `npm test` runs `test:quote` (8 tests) and `test:brief` (5 tests) through `tsc` into `.test-out/` (gitignored). Browser checks used a mocked `/api/leads` fetch; no real enquiries were sent.
+- **Assets still missing (not invented):** approved final showreel edit and licensed music (preview uses source audio at hard cuts); cleared before/after pairs for comparison sections (kept off public pages); verified case study facts and outcomes (no clients or metrics invented).
 
 ---
 
@@ -31,7 +45,7 @@
 
 ### Voice & Copywriting Rules
 - **Core values:** Practicality, Reliability, Transparency, Efficiency.
-- **Tone:** Direct, pragmatic, confident, upright prose — crisp statements with zero hype fluff or vague filler. Label *Client work* vs. *Spec* work openly (note *"AI-generated visuals"* where used). Keep long-form confidentiality clear (*"Long-form samples stay private. We share private links on request."*).
+- **Tone:** Direct, pragmatic, confident, upright prose — crisp statements with zero hype fluff or vague filler. The site stays neutral on client status: no sample or client labels anywhere (Sergeo's rule, applied 19 Dec 2026). Still note *"AI-generated visuals"* where used. Keep long-form confidentiality clear (*"Long-form samples stay private. We share private links on request."*).
 - **Terminology for systems:** Say **"AI systems and services"** in general agency copy rather than "AI agents" (unless naming a product like *Voice Agent* or *Social Agent*).
 - **Formatting rule:** **No em dashes** (`—`) in public marketing/editorial prose copy; use commas or rephrase cleanly.
 
@@ -89,6 +103,8 @@ Interactive multi-disciplinary portfolio for **Sergeo Ndonwi** (`src/app/portfol
 |---|---|---|
 | `/` | Studio Home (`page.tsx`) | `Stage3D` Three.js arc hero, ticker, Four Lanes, 5-tile Selected Work (`WorkCard` + `WorkLightbox`), Process, FAQ (`src/lib/faq.ts`), `QuoteForm` / `QuoteModal`, compact link bar (`Also from BlockFrame Labs`) |
 | `/work` | Video Work Showcase | Filtered by 4 lanes (`#long-form`, `#short-form`, `#ads`, `#motion-graphics`), `VideoObject` list schema |
+| `/motion-design` | Motion design (branch preview) | Four categories with real samples, quote actions, Service + ItemList schema |
+| `/brief` | Brief builder (branch preview) | Local-rules scope summary, direction and examples; opens the quote form pre-filled |
 | `/contact` | Contact & FAQ | Direct email/Calendly, `QuoteForm`, `Faq` list, `FAQPage` JSON-LD |
 | `/marketplace/products` | Products & Skills | Expandable `Catalog.tsx` rows + filter chips (`marketplaceSkills` in `src/lib/catalog.ts`) |
 | `/marketplace/products/[slug]` | Product Detail Pages | Individual landing pages for the 4 flagship systems |
