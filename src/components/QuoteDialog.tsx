@@ -16,6 +16,7 @@ export default function QuoteDialog({
   onClose,
   lane: laneProp,
   reference: referenceProp,
+  defaultMessage,
   heading = "Tell us what needs cutting.",
   copy = "Send the goal, the footage, and the deadline. We reply with scope, price, and turnaround.",
 }: {
@@ -25,6 +26,8 @@ export default function QuoteDialog({
   lane?: string;
   /** Film reference to attach and prefill when the dialog opens. */
   reference?: QuoteReference | null;
+  /** Message to start with, for example a scope summary. */
+  defaultMessage?: string;
   heading?: string;
   copy?: string;
 }) {
@@ -125,6 +128,7 @@ export default function QuoteDialog({
             onLaneChange={setLane}
             reference={reference}
             onReferenceChange={setReference}
+            initialMessage={defaultMessage}
           />
         </div>
       </div>

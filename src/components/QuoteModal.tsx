@@ -9,6 +9,7 @@ export default function QuoteModal({
   className = "vf-btn",
   lane,
   reference,
+  defaultMessage,
   onOpen,
 }: {
   label?: string;
@@ -17,6 +18,8 @@ export default function QuoteModal({
   lane?: string;
   /** Film reference to attach and prefill when the form opens. */
   reference?: QuoteReference | null;
+  /** Message to start with, for example a scope summary from the brief builder. */
+  defaultMessage?: string;
   onOpen?: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -38,6 +41,7 @@ export default function QuoteModal({
         onClose={() => setOpen(false)}
         lane={lane}
         reference={reference}
+        defaultMessage={defaultMessage}
       />
     </>
   );

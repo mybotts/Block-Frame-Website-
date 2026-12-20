@@ -14,6 +14,7 @@ const columns = [
     { label: "Short-form", href: "/work#short-form" },
     { label: "Ads", href: "/work#ads" },
     { label: "Motion graphics", href: "/work#motion-graphics" },
+    { label: "Motion design", href: "/motion-design" },
     { label: "Process", href: "/#process" },
   ],
   [
@@ -31,6 +32,7 @@ const columns = [
     { label: "Videos", href: "/videos" },
     { label: "AI News", href: "/ai-news" },
     { label: "Contact & FAQ", href: "/contact" },
+    { label: "Brief builder", href: "/brief" },
   ],
 ];
 

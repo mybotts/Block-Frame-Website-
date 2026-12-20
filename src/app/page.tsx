@@ -95,6 +95,10 @@ const processSteps = [
 
 const otherServices = [
   {
+    title: "Motion design",
+    href: "/motion-design",
+  },
+  {
     title: "AI systems and services",
     href: "/services/ai-systems",
   },

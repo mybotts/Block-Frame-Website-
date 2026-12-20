@@ -11,6 +11,7 @@ export default function QuoteForm({
   onLaneChange,
   reference: referenceProp,
   onReferenceChange,
+  initialMessage,
 }: {
   /** Lane picked elsewhere on the page, for example from a lane card. */
   lane?: string;
@@ -18,6 +19,8 @@ export default function QuoteForm({
   /** Film picked elsewhere, for example from the video player. */
   reference?: QuoteReference | null;
   onReferenceChange?: (value: QuoteReference | null) => void;
+  /** Message to start with, for example a scope summary from the brief builder. */
+  initialMessage?: string;
 } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -31,7 +34,7 @@ export default function QuoteForm({
     name: "",
     email: "",
     workspace: "",
-    message: "",
+    message: initialMessage ?? "",
   });
 
   const updateReference = (patch: Partial<QuoteReference>) => {
