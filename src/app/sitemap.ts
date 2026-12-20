@@ -3,6 +3,7 @@ import { getApprovedPosts, getCategorySummary } from "@/lib/blogData";
 import { postPath } from "@/lib/slug";
 import { samplePosts } from "@/lib/data";
 import { services } from "@/lib/data";
+import { videoServices } from "@/lib/videoServices";
 import { marketplaceProducts } from "@/lib/data";
 
 // Generated on demand, not at build time. Without this, Next.js freezes
@@ -59,6 +60,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
+  // Video editing service pages
+  const videoServiceRoutes: MetadataRoute.Sitemap = videoServices.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    lastModified: new Date().toISOString().split("T")[0],
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
+
   // Live posts (slug URLs) + category pages from Notion
   let notionPosts: MetadataRoute.Sitemap = [];
   let categoryRoutes: MetadataRoute.Sitemap = [];
@@ -105,6 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     ...categoryRoutes,
     ...serviceRoutes,
+    ...videoServiceRoutes,
     ...notionPosts,
     ...sampleRoutes,
     ...productRoutes,
