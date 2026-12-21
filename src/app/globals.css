@@ -170,6 +170,21 @@
   text-transform: uppercase;
   transition: color 0.2s ease;
 }
+.nav-link.nav-brief {
+  color: var(--color-primary-light);
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .site-nav .nav-links,
+  .site-nav.is-scrolled .nav-links {
+    gap: 14px;
+  }
+  .site-nav .nav-links .nav-link {
+    font-size: 0.73rem;
+    letter-spacing: 0.04em;
+  }
+}
+
 .nav-link:hover {
   color: var(--color-text-primary);
 }

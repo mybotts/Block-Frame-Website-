@@ -8,8 +8,9 @@ import ThemeToggle from "@/components/ThemeToggle";
 import QuoteModal from "@/components/QuoteModal";
 
 const navItems = [
-  { label: "Work", href: "/work" },
-  { label: "Motion design", href: "/motion-design" },
+  { label: "Home", href: "/" },
+  { label: "Products & skills", href: "/marketplace/products" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Brief builder", href: "/brief" },
 ];
 
@@ -136,7 +137,7 @@ export default function Navigation() {
         className={"site-nav fixed left-0 right-0 top-0 z-50 bg-nav-bg backdrop-blur-xl" + (scrolled ? " is-scrolled" : "")}
         aria-label="Main navigation"
       >
-        <div className="nav-inner mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-3 px-4 min-[420px]:px-6 md:px-12">
+        <div className="nav-inner mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-3 px-4 min-[420px]:px-6 lg:px-12">
           <Link href="/" className="group flex shrink-0 items-center gap-3">
             <div className="nav-logo relative h-10 w-10 overflow-hidden rounded-lg bg-surface p-1">
               <Image
@@ -160,7 +161,7 @@ export default function Navigation() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={"nav-link whitespace-nowrap" + (active ? " is-active" : "")}
+                  className={"nav-link whitespace-nowrap" + (item.href === "/brief" ? " nav-brief" : "") + (active ? " is-active" : "")}
                   aria-current={active ? "page" : undefined}
                 >
                   {item.label}
@@ -224,7 +225,21 @@ export default function Navigation() {
               </button>
             </div>
 
-            <div className="mt-10 flex flex-col gap-8">
+            <div className="mt-5 grid grid-cols-2 gap-2 border-b border-card-border pb-5 md:hidden">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive(item.href, pathname) ? "page" : undefined}
+                  className="flex min-h-11 items-center text-sm font-semibold text-text-primary hover:text-primary-light aria-[current=page]:text-primary-light"
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-col gap-8 md:mt-10">
               {menuGroups.map((group) => (
                 <div key={group.title}>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">
@@ -235,7 +250,8 @@ export default function Navigation() {
                       <Link
                         key={link.label}
                         href={link.href}
-                        className="text-lg font-medium text-text-primary transition hover:text-primary-light"
+                        className={"text-lg font-medium text-text-primary transition hover:text-primary-light" +
+                          (navItems.some((item) => item.href === link.href) ? " hidden md:inline" : "")}
                         onClick={closeMenu}
                       >
                         {link.label}

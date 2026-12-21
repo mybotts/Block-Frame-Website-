@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import QuoteForm from "@/components/QuoteForm";
@@ -72,6 +73,15 @@ export default function ContactPage() {
               Send the goal, the footage, and the deadline. We reply with scope, price,
               and turnaround.
             </Reveal>
+            <p className="mt-4 text-base leading-7 text-text-secondary">
+              Not sure what to include?{" "}
+              <Link
+                href="/brief"
+                className="font-semibold text-primary-light underline decoration-current/40 underline-offset-4 hover:decoration-current"
+              >
+                Start with the brief builder <span aria-hidden="true">→</span>
+              </Link>
+            </p>
           </header>
 
           <div className="mt-14 grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
