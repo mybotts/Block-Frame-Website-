@@ -283,6 +283,32 @@ html.lenis body {
   padding: 140px 0 90px;
   overflow: hidden;
 }
+@media (min-width: 960px) {
+  .film-hero .film-wrap {
+    display: grid;
+    grid-template-columns: 43fr 57fr;
+    gap: clamp(40px, 5vw, 72px);
+    align-items: center;
+    max-width: 1380px;
+    padding-inline: clamp(50px, 5.5vw, 86px);
+  }
+  .film-hero .film-h1 {
+    font-size: clamp(62px, 6vw, 86px);
+  }
+  .film-hero .film-stage { margin: 0; }
+  .film-hero .film-lede { max-width: 40ch; }
+}
+@media (max-width: 959px) {
+  .film-home .film-hero { min-height: auto; padding-block: 114px 80px; }
+  .film-hero .film-scroll-cue { display: none; }
+  .film-hero .film-h1 { font-size: clamp(36px, 11.3vw, 68px); }
+  .film-hero .film-line-mask, .film-hero .film-line-inner { display: inline; }
+  .film-hero .film-btn { padding-inline: clamp(14px, 4vw, 22px); }
+  .film-home .film-hud { bottom: 5px; padding-bottom: 0; }
+  .film-home .film-hud .film-tc, .film-home .film-hud .film-scene { display: none; }
+  .film-hero .film-hero-cta { margin-top: 24px; gap: 10px; }
+  .film-hero .film-stage { margin-top: 38px; }
+}
 .film-hero::before {
   content: "";
   position: absolute;
@@ -1143,6 +1169,8 @@ html.lenis body {
 
 /* ---------- showreel: hero card and full-screen player ---------- */
 .showreel-card {
+  display: block;
+  cursor: pointer;
   position: relative;
   z-index: 2;
   width: 100%;
@@ -1201,10 +1229,9 @@ html.lenis body {
 }
 .showreel-play {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: clamp(10px, 1.6vw, 24px);
+  bottom: clamp(10px, 1.6vw, 24px);
   z-index: 2;
-  transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -1221,12 +1248,12 @@ html.lenis body {
   backdrop-filter: blur(8px);
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.showreel-play:hover {
+.showreel-card:hover .showreel-play {
   background: rgba(240, 164, 74, 0.94);
   border-color: #f0a44a;
   color: #1a1206;
 }
-.showreel-play:focus-visible {
+.showreel-card:focus-visible {
   outline: 2px solid #f0a44a;
   outline-offset: 3px;
 }
@@ -1240,19 +1267,19 @@ html.lenis body {
   color: #1a1206;
   transition: background 0.2s, color 0.2s;
 }
-.showreel-play:hover .showreel-play-icon {
+.showreel-card:hover .showreel-play-icon {
   background: #1a1206;
   color: #f0a44a;
 }
 @media (max-width: 640px) {
   .showreel-play {
-    padding: 10px 16px 10px 10px;
+    padding: 5px 11px 5px 5px;
     gap: 9px;
     font-size: 14px;
   }
   .showreel-play-icon {
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
   }
   .showreel-badge,
   .showreel-rec {
@@ -1334,7 +1361,15 @@ html.lenis body {
   font-size: 22px;
   line-height: 1;
 }
+.showreel-quality { color-scheme: dark; background: #121419; max-width: 90px; }
+.showreel-note { position: absolute; top: 15%; padding: 8px 14px; background: #06070ae6; color: white; border-radius: 8px; }
+@media (max-width: 620px) {
+  .showreel-bar .showreel-bar-label { display: none; }
+  .showreel-bar .showreel-bar-actions { margin-left: auto; }
+  .showreel-bar .showreel-btn { padding-inline: 10px; }
+}
 .showreel-stage {
+  position: relative;
   display: flex;
   flex: 1;
   min-height: 0;

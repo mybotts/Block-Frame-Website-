@@ -7,11 +7,10 @@ import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 import QuoteModal from "@/components/QuoteModal";
 
-/** The three links that stay in the top bar. Everything else is in the menu. */
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Products & skills", href: "/marketplace/products" },
-  { label: "Blogs", href: "/blogs" },
+  { label: "Work", href: "/work" },
+  { label: "Motion design", href: "/motion-design" },
+  { label: "Brief builder", href: "/brief" },
 ];
 
 const menuGroups = [
@@ -19,6 +18,9 @@ const menuGroups = [
     title: "Video",
     links: [
       { label: "Work", href: "/work" },
+      { label: "Motion design", href: "/motion-design" },
+      { label: "Brief builder", href: "/brief" },
+      { label: "Case studies", href: "/work/case-studies" },
       { label: "Long-form", href: "/work#long-form" },
       { label: "Short-form", href: "/work#short-form" },
       { label: "Ads", href: "/work#ads" },
@@ -134,7 +136,7 @@ export default function Navigation() {
         className={"site-nav fixed left-0 right-0 top-0 z-50 bg-nav-bg backdrop-blur-xl" + (scrolled ? " is-scrolled" : "")}
         aria-label="Main navigation"
       >
-        <div className="nav-inner mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-6 md:px-12">
+        <div className="nav-inner mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-3 px-4 min-[420px]:px-6 md:px-12">
           <Link href="/" className="group flex shrink-0 items-center gap-3">
             <div className="nav-logo relative h-10 w-10 overflow-hidden rounded-lg bg-surface p-1">
               <Image
@@ -151,7 +153,7 @@ export default function Navigation() {
             </span>
           </Link>
 
-          <div className="nav-links hidden items-center gap-8 md:flex">
+          <div className="nav-links hidden items-center gap-4 md:flex lg:gap-8">
             {navItems.map((item) => {
               const active = isActive(item.href, pathname);
               return (
@@ -168,6 +170,7 @@ export default function Navigation() {
           </div>
 
           <div className="flex shrink-0 items-center gap-3">
+            <Link href="/brief" className="hidden text-sm font-semibold text-primary-light min-[380px]:inline md:hidden">Brief</Link>
             <span className="nav-theme inline-flex">
               <ThemeToggle />
             </span>

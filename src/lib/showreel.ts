@@ -1,24 +1,20 @@
-export type Showreel = {
-  src: string;
-  poster: string;
-  duration: string;
-  label: string;
-  /**
-   * "preview" marks an assembled cut that still awaits the approved final edit
-   * and music clearance. Swap src to the final master and set "final" once it lands.
-   */
-  status: "preview" | "final";
+export const showreel = {
+  sources: {
+    "480p": "/work/showreel/studio-854.mp4",
+    "720p": "/work/showreel/studio-1280.mp4",
+    "1080p": "/work/showreel/studio-1920.mp4",
+  },
+  poster: "/work/showreel/studio-cover.webp",
+  duration: "0:32",
+  label: "Showreel 2026",
 };
 
-/**
- * The homepage showreel. The current file is a preview cut assembled from the
- * cleared 16:9 films already on the site (Kiln, Loonen, Token Pocket and the
- * tock logo animation), each of which already carries the BlockFrame Labs mark.
- */
-export const showreel: Showreel = {
-  src: "/work/showreel/showreel-preview.mp4",
-  poster: "/work/showreel/showreel-poster.jpg",
-  duration: "0:37",
-  label: "Showreel 2026",
-  status: "preview",
-};
+export type Showreel = typeof showreel;
+export type Quality = keyof Showreel["sources"];
+type Connection = { saveData?: boolean; effectiveType?: string; downlink?: number };
+
+export function initialQuality(width: number, network?: Connection): Quality {
+  if (width < 700 || network?.saveData || /2g|3g/.test(network?.effectiveType ?? "")
+      || (network?.downlink ?? Infinity) < 2.5) return "480p";
+  return width >= 1280 && (network?.downlink ?? 0) >= 6 ? "1080p" : "720p";
+}

@@ -28,7 +28,7 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
     let disposed = false;
     let teardown: (() => void) | undefined;
 
-    (async () => {
+    const initialize = async () => {
       try {
         const THREE = await import("three");
         if (disposed) return;
@@ -325,9 +325,17 @@ export default function Stage3D({ items }: { items: WorkItem[] }) {
       } catch {
         if (!disposed) setFailed(true);
       }
-    })();
+    };
+    // Keep gallery streams off the network until the gallery approaches.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || disposed) return;
+      observer.disconnect();
+      void initialize();
+    }, { rootMargin: "240px" });
+    observer.observe(host);
 
     return () => {
+      observer.disconnect();
       disposed = true;
       teardown?.();
     };

@@ -1,6 +1,6 @@
 # BlockFrame Labs — Central Company & Website Reference
 
-**Last Updated:** 2026-12-20  
+**Last Updated:** 2026-12-21
 **Audience:** All BlockFrame Labs cloud agents (e.g., Muse, Clawdbot), local coding agents (Claude Code, Codex, Cursor, Windsurf, OpenCode, Antigravity), and server/team agents (Daniel, Roy, Hans, Rex, SEO Consultant, Michael).  
 **Purpose:** Single authoritative source of truth for what BlockFrame Labs is, how the website works, brand voice and design rules, local folder paths, and safe workflow guidelines.
 
@@ -8,18 +8,20 @@
 
 ---
 
-## 0. Preview on branch feat/website-upgrade (20 Dec 2026, NOT merged, NOT live)
+## 0. Studio website and refresh (21 Dec 2026)
 
-Everything in this section exists only on the local branch `feat/website-upgrade` in `D:\\BlockFrame\\website`, built from `3a9f893`. Nothing here is pushed or deployed. The live site is still `3a9f893`.
+The December 20 website upgrades are in main at 4fdc316. The follow-up changes below are staged for review on codex/studio-refresh. Check deployment before describing the refreshed reel as live.
 
+- **Navigation and layout.** Work, Motion design and Brief builder are primary desktop links. The menu also includes case studies, products and blogs. The homepage pairs the headline and clickable reel at 960px and above. The 3D gallery loads near the viewport.
+- **Brief edits.** Changing choices updates untouched lines in the generated summary and preserves custom wording. Reset asks for confirmation. Check any edited fields before submitting.
 - **Film to enquiry (every player):** `WorkLightbox` now carries "Get a quote for a similar project" in the header during playback and in an end card when a film finishes. It follows the selected film through Previous and Next, opens `QuoteDialog` with the Lane pre-set and an editable Reference title/link (plus a Clear reference action) built from a validated work item id (`src/lib/quote.ts`, `QuoteDialog.tsx`, `QuoteForm.tsx`). The lead message now carries `Lane:`, `Reference:`, `Reference ID:` lines.
-- **Showreel:** `/work/showreel/showreel-preview.mp4` is a 37 s preview cut (1920x1080, 9.4 MB) assembled from Token Pocket, the tock logo animation, Kiln and Loonen. The homepage hero stage now holds the showreel card (`Showreel` + `ShowreelPlayer`: poster only until clicked, full-screen overlay, native controls, Full screen button, no autoplay sound). A "Play showreel" button sits in the hero CTA row above the fold. The Stage3D gallery moved down to its own Scene 04 section (`#gallery`); Process, FAQ and Quote are now Scenes 05 to 07.
+- **Showreel.** A 32-second cut of the four published motion films with an original instrumental score and studio end mark. The offline master stays outside the website. Rebuild with scripts/studio_reel.py, an Inter Bold font file and an external output path. The player requests a fast-start MP4 only on click. It chooses 480p, 720p or 1080p using viewport and connection hints and falls back to 480p on a long wait or media error. Visitors can select a quality manually. The older preview is retained but unlinked.
 - **/motion-design:** new page with four categories that have real samples (product launches, brand films, kinetic type and logo animation, 3D and product renders). SaaS demos are handled as a private request in the copy, not an empty category. Service, BreadcrumbList and ItemList schema.
 - **/brief:** brief builder on fixed local rules (no AI calls, no prices). Type, length, deliverables, complexity, voiceover, deadline and footage produce an editable scope summary plus a direction and up to two real examples; the summary opens the quote form pre-filled with the lane and message.
 - **Video service pages:** `/services/saas-launch-videos`, `/services/commercial-editing`, `/services/youtube-editing`, `/services/ai-assisted-video` (unique copy, FAQs, examples, schema, sitemap). `/services/motion-graphics` and `/services/3d-animation` redirect to `/motion-design` (the second to `#3d`).
 - **Case briefs (milestone 7):** `/work/case-studies` holds concise briefs for the four motion films (Kiln, Loonen, Token Pocket, tock logo animation): the challenge, the decisions, how the cut unfolds, and what was delivered. Each brief plays its film in full and carries the quote action. Every line describes what is on screen; no clients, metrics or prices are claimed (covered by a test). Linked from `/work`, `/motion-design`, the footer and the sitemap.
 - **Tests:** `npm test` runs `test:quote` (8), `test:brief` (5) and `test:cases` (3) through `tsc` into `.test-out/` (gitignored). Browser checks used a mocked `/api/leads` fetch; no real enquiries were sent.
-- **Still open / intentionally omitted:** approved final showreel edit and a licensed music bed (the preview uses each source clip's audio at hard cuts). Before/after comparisons do not apply to the motion films, which were built from scratch, and no cleared before/after pairs exist for other work, so comparison sections are not published. Case briefs carry no metrics because no verified outcomes are on record.
+- **Still open / intentionally omitted:** Owner review of the new reel and final mix. Before/after comparisons do not apply to the motion films, which were built from scratch, and no cleared before/after pairs exist for other work, so comparison sections are not published. Case briefs carry no metrics because no verified outcomes are on record.
 
 ---
 
@@ -104,9 +106,9 @@ Interactive multi-disciplinary portfolio for **Sergeo Ndonwi** (`src/app/portfol
 |---|---|---|
 | `/` | Studio Home (`page.tsx`) | `Stage3D` Three.js arc hero, ticker, Four Lanes, 5-tile Selected Work (`WorkCard` + `WorkLightbox`), Process, FAQ (`src/lib/faq.ts`), `QuoteForm` / `QuoteModal`, compact link bar (`Also from BlockFrame Labs`) |
 | `/work` | Video Work Showcase | Filtered by 4 lanes (`#long-form`, `#short-form`, `#ads`, `#motion-graphics`), `VideoObject` list schema |
-| `/motion-design` | Motion design (branch preview) | Four categories with real samples, quote actions, Service + ItemList schema |
-| `/brief` | Brief builder (branch preview) | Local-rules scope summary, direction and examples; opens the quote form pre-filled |
-| `/work/case-studies` | Case briefs (branch preview) | Challenge, decisions, how it unfolds and delivered, for the four motion films |
+| `/motion-design` | Motion design | Four categories with real samples, quote actions, Service + ItemList schema |
+| `/brief` | Brief builder | Local-rules scope summary, direction and examples; opens the quote form pre-filled |
+| `/work/case-studies` | Case briefs | Challenge, decisions, how it unfolds and delivered, for the four motion films |
 | `/contact` | Contact & FAQ | Direct email/Calendly, `QuoteForm`, `Faq` list, `FAQPage` JSON-LD |
 | `/marketplace/products` | Products & Skills | Expandable `Catalog.tsx` rows + filter chips (`marketplaceSkills` in `src/lib/catalog.ts`) |
 | `/marketplace/products/[slug]` | Product Detail Pages | Individual landing pages for the 4 flagship systems |

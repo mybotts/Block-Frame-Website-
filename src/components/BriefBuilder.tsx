@@ -11,6 +11,7 @@ import {
   buildBriefSummary,
   defaultBrief,
   recommendDirection,
+  refreshSummary,
   type BriefState,
 } from "@/lib/brief";
 import type { WorkItem } from "@/lib/work";
@@ -31,18 +32,17 @@ export default function BriefBuilder() {
   const examples = briefExamples(brief);
 
   const update = (patch: Partial<BriefState>) => {
-    setBrief((current) => ({ ...current, ...patch }));
-    setSummaryEdited(null);
+    const next = { ...brief, ...patch };
+    if (summaryEdited !== null) setSummaryEdited(refreshSummary(summaryEdited, brief, next));
+    setBrief(next);
   };
 
   const toggleDeliverable = (value: string, checked: boolean) => {
-    setBrief((current) => ({
-      ...current,
+    update({
       deliverables: checked
-        ? [...current.deliverables, value]
-        : current.deliverables.filter((entry) => entry !== value),
-    }));
-    setSummaryEdited(null);
+        ? [...brief.deliverables, value]
+        : brief.deliverables.filter((entry) => entry !== value),
+    });
   };
 
   const selectClass = "vf-input";
@@ -165,8 +165,7 @@ export default function BriefBuilder() {
         <div className="vf-card p-6 sm:p-7">
           <h2 className="text-xl font-bold tracking-tight text-text-primary">Your scope summary</h2>
           <p className="mt-2 text-sm leading-6 text-text-secondary">
-            Built from the choices on the left. Edit it freely; the summary refreshes if you change
-            a choice.
+            Edit any line. When you change a choice, we update the lines you haven’t edited and keep your own wording. Check the summary before sending.
           </p>
           <textarea
             aria-label="Scope summary, editable"
@@ -186,7 +185,11 @@ export default function BriefBuilder() {
               <button
                 type="button"
                 className="vf-btn-ghost"
-                onClick={() => setSummaryEdited(null)}
+                onClick={() => {
+                  if (window.confirm("Replace your edits with a fresh summary of your choices?")) {
+                    setSummaryEdited(null);
+                  }
+                }}
               >
                 Reset summary to my choices
               </button>

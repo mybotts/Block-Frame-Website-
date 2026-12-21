@@ -126,6 +126,14 @@ export function buildBriefSummary(state: BriefState): string {
   ].join("\n");
 }
 
+/** Update only unmodified generated lines. Preserve deletions, edits, order and notes. */
+export function refreshSummary(text: string, previous: BriefState, next: BriefState): string {
+  const before = buildBriefSummary(previous).split("\n");
+  const after = buildBriefSummary(next).split("\n");
+  const replacements = new Map(before.map((line, i) => [line, after[i]]));
+  return text.split("\n").map(line => replacements.get(line) ?? line).join("\n");
+}
+
 /** Up to two public examples that fit the brief. Long-form stays private, so it returns none. */
 export function briefExamples(state: BriefState): WorkItem[] {
   const lane = BRIEF_TYPE_TO_LANE[state.type];

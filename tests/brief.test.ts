@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { initialQuality } from "../src/lib/showreel";
 import { workItems } from "../src/lib/work";
 import {
   briefChoices,
@@ -7,6 +8,7 @@ import {
   buildBriefSummary,
   defaultBrief,
   recommendDirection,
+  refreshSummary,
   BRIEF_TYPE_TO_LANE,
   type BriefState,
 } from "../src/lib/brief";
@@ -63,4 +65,26 @@ test("each type maps to a lane and gives up to two real public examples", () => 
 
 test("unknown types give no examples and no crash", () => {
   assert.deepEqual(briefExamples({ ...defaultBrief, type: "Photography" }), []);
+});
+
+test("changing choices retains custom wording and notes, and updates unedited lines", () => {
+  const edited = buildBriefSummary(defaultBrief).replace(/^Deadline:.*$/m, "Deadline: Wednesday after review") + "\nKeep the opening shot.";
+  const next = { ...defaultBrief, type: "Motion graphics", deadline: "Rush" };
+  const summary = refreshSummary(edited, defaultBrief, next);
+  assert.ok(summary.includes("Type: Motion graphics"));
+  assert.ok(summary.includes("Deadline: Wednesday after review"));
+  assert.ok(summary.endsWith("Keep the opening shot."));
+  const checked = refreshSummary(summary, next, { ...next, deliverables: ["Project files"] });
+  assert.ok(checked.includes("Deliverables: Project files"));
+  assert.ok(checked.endsWith("Keep the opening shot."));
+  assert.equal(refreshSummary("", defaultBrief, next), "");
+});
+
+test("reel starts small on mobile and constrained networks", () => {
+  assert.equal(initialQuality(390, { downlink: 10 }), "480p");
+  assert.equal(initialQuality(1440, { saveData: true }), "480p");
+  assert.equal(initialQuality(1366, { effectiveType: "3g" }), "480p");
+  assert.equal(initialQuality(1440, { downlink: 1.1 }), "480p");
+  assert.equal(initialQuality(1440), "720p");
+  assert.equal(initialQuality(1440, { downlink: 8 }), "1080p");
 });

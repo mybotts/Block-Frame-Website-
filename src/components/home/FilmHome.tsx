@@ -65,15 +65,9 @@ const HUD_TICKS = [0.16, 0.38, 0.58, 0.76, 0.9];
 
 /** Where the amber blocks sit around the hero stage before they assemble. */
 const BLOCK_SPOTS = [
-  { x: 1, y: -9, w: 64, h: 14 },
-  { x: 20, y: -13, w: 14, h: 14 },
-  { x: 54, y: -8, w: 90, h: 14, hollow: true },
-  { x: 90, y: -11, w: 14, h: 44 },
-  { x: 94, y: 38, w: 14, h: 14 },
-  { x: 72, y: 102, w: 70, h: 14 },
-  { x: 30, y: 106, w: 14, h: 14, hollow: true },
-  { x: 0, y: 58, w: 14, h: 52 },
-  { x: 44, y: -15, w: 14, h: 14 },
+  { x: 2, y: -7, w: 62, h: 8 },
+  { x: 15, y: -7, w: 8, h: 8 },
+  { x: 91, y: 105, w: 36, h: 8, hollow: true },
 ];
 
 /** The film runs 90 seconds of timecode across the whole page. */
@@ -572,39 +566,22 @@ export default function FilmHome({
                 Video editing agency
               </p>
               <h1 className="film-h1">
-                <span className="film-line-mask">
-                  <span className="film-line-inner" data-line>
-                    Video that does
-                  </span>
-                </span>
-                <span className="film-line-mask">
-                  <span className="film-line-inner" data-line>
-                    the <span className="film-amber">selling.</span>
-                  </span>
-                </span>
+                <span className="film-line-mask"><span className="film-line-inner" data-line>Video that{" "}</span></span>
+                <span className="film-line-mask"><span className="film-line-inner" data-line>does the{" "}</span></span>
+                <span className="film-line-mask"><span className="film-line-inner film-amber" data-line>selling.</span></span>
               </h1>
               <p className="film-lede" data-hero-fade>
-                One offer, four lanes. Send the footage or the brief and we return work built
-                to hold attention and move the viewer to the next step.
+                From launch films and motion design to ads and social cuts. Send us your footage or a brief. We’ll take it from there.
               </p>
               <div className="film-hero-cta" data-hero-fade>
                 <QuoteModal className="film-btn amber" />
-                <button
-                  type="button"
-                  className="film-btn film-btn-play"
-                  onClick={() => setReelOpen(true)}
-                  aria-label="Play the showreel"
-                >
-                  <span className="film-play-icon" aria-hidden="true" />
-                  Play showreel
-                </button>
                 <Link href="/work" className="film-btn">
                   See the work
                 </Link>
               </div>
               <p className="film-scroll-cue" data-hero-fade>
                 <span className="film-reel" aria-hidden="true" />
-                Scroll to play
+                Scroll to explore
               </p>
             </div>
 
