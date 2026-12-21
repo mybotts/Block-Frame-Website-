@@ -3,7 +3,7 @@
 // ============================================
 // BlogExplorer — client island for the /blogs index.
 // Owns search, category filter, tag filter, sort,
-// grid/list toggle, and progressive reveal.
+// grid/list toggle, and numbered pagination.
 //
 // Design: the URL query string is the SINGLE source
 // of truth for category/q/tag/sort. This island READS
@@ -23,8 +23,6 @@ import { BlogPost } from "@/lib/types";
 export type SortKey = "newest" | "oldest" | "longest";
 export type ViewMode = "grid" | "list";
 
-const PAGE_SIZE = 12;
-
 export interface ExplorerCategory {
   slug: string;
   name: string;
@@ -39,6 +37,9 @@ export interface ExplorerTag {
 interface Props {
   /** Visible posts (videos excluded), newest first, server-fetched. */
   posts: BlogPost[];
+  coverCount: number;
+  pageSize: number;
+  requestedPage: number;
   categories: ExplorerCategory[];
   tags: ExplorerTag[];
 }
@@ -201,7 +202,7 @@ function InlineNewsletterCard() {
   );
 }
 
-export default function BlogExplorer({ posts, categories }: Props) {
+export default function BlogExplorer({ posts, categories, coverCount, pageSize, requestedPage }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -211,22 +212,14 @@ export default function BlogExplorer({ posts, categories }: Props) {
   const sort = normalizeSort(searchParams.get("sort"));
 
   const [view, setView] = useState<ViewMode>("grid");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [queryDraft, setQueryDraft] = useState(query);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const sentinelRef = useRef<HTMLDivElement>(null);
-  const resultsStartRef = useRef<HTMLDivElement>(null);
 
   // Keep the search box in sync when q changes from elsewhere (sidebar, chips).
   useEffect(() => {
     setQueryDraft(query);
   }, [query]);
-
-  // New filter combination → collapse back to the first page.
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [searchParams]);
 
   // "/" focuses search (ignored while typing in an input).
   useEffect(() => {
@@ -247,8 +240,8 @@ export default function BlogExplorer({ posts, categories }: Props) {
       const params = new URLSearchParams(searchParams.toString());
       if (value) params.set(key, value);
       else params.delete(key);
+      params.delete("page");
       const qs = params.toString();
-      setVisibleCount(PAGE_SIZE);
       router.replace(qs ? `/blogs?${qs}` : "/blogs", { scroll: false });
     },
     [router, searchParams]
@@ -264,26 +257,21 @@ export default function BlogExplorer({ posts, categories }: Props) {
       );
     }
     if (query.trim()) list = list.filter((p) => matchesQuery(p, query.trim()));
-    return sortPosts(list, sort);
+    return sort === "newest" ? list : sortPosts(list, sort);
   }, [posts, category, tag, query, sort]);
 
-  const visible = filtered.slice(0, visibleCount);
-  const hasMore = filtered.length > visibleCount;
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const page = Math.min(pages, requestedPage);
+  const start = (page - 1) * pageSize;
+  const end = Math.min(start + pageSize, filtered.length);
+  const visible = filtered.slice(start + coverCount, end);
 
-  // Infinite scroll via IntersectionObserver, plus the Load more button fallback.
-  useEffect(() => {
-    if (!hasMore || !sentinelRef.current) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((en) => en.isIntersecting)) {
-          setVisibleCount((c) => Math.min(c + PAGE_SIZE, filtered.length));
-        }
-      },
-      { rootMargin: "600px" }
-    );
-    observer.observe(sentinelRef.current);
-    return () => observer.disconnect();
-  }, [hasMore, filtered.length]);
+  function pageHref(number: number) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (number === 1) params.delete("page");
+    else params.set("page", String(number));
+    return params.size ? `/blogs?${params}#articles` : "/blogs#articles";
+  }
 
   const activeFilters = (category ? 1 : 0) + (query.trim() ? 1 : 0) + (tag ? 1 : 0);
 
@@ -331,7 +319,7 @@ export default function BlogExplorer({ posts, categories }: Props) {
       {/* Results header */}
       <div className="blog-results-header">
         <p className="text-sm text-text-secondary" aria-live="polite">
-          Showing {visible.length} of {filtered.length} article{filtered.length === 1 ? "" : "s"}
+          Showing {end ? `${start + 1}–${end}` : 0} of {filtered.length} article{filtered.length === 1 ? "" : "s"}
           {category ? ` in ${categories.find((c) => c.slug === category)?.name ?? category}` : ""}
           {tag ? ` tagged “${tag}”` : ""}
           {query.trim() ? ` matching “${query.trim()}”` : ""}
@@ -431,18 +419,23 @@ export default function BlogExplorer({ posts, categories }: Props) {
             ))}
           </div>
 
-          <div ref={sentinelRef} aria-hidden="true" />
-
-          {hasMore && (
-            <div className="mt-10 text-center">
-              <button
-                type="button"
-                className="button-secondary px-8 py-3"
-                onClick={() => setVisibleCount((c) => Math.min(c + PAGE_SIZE, filtered.length))}
-              >
-                Load more ({filtered.length - visibleCount} remaining)
-              </button>
-            </div>
+          {pages > 1 && (
+            <nav aria-label="Blog pages" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+              {page > 1 && <Link className="blog-pill min-h-11" href={pageHref(page - 1)} rel="prev">Previous</Link>}
+              {Array.from({ length: pages }, (_, i) => i + 1).map(number => (
+                <Link
+                  key={number}
+                  href={pageHref(number)}
+                  prefetch={false}
+                  aria-label={`Page ${number}`}
+                  aria-current={number === page ? "page" : undefined}
+                  className={`blog-pill min-h-11 min-w-11 justify-center ${number === page ? "is-active" : ""}`}
+                >
+                  {number}
+                </Link>
+              ))}
+              {page < pages && <Link className="blog-pill min-h-11" href={pageHref(page + 1)} rel="next">Next</Link>}
+            </nav>
           )}
         </>
       )}

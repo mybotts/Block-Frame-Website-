@@ -76,7 +76,6 @@ export default async function BlogsPage({ searchParams }: Props) {
   const visible = allPosts.filter((p) => p.categorySlug !== "videos");
   const featured = visible[0];
   const briefings = visible.slice(1, 4);
-  const rest = visible.slice(4);
   const totalPosts = visible.length;
 
   const popular = popularRaw
@@ -88,7 +87,12 @@ export default async function BlogsPage({ searchParams }: Props) {
       minutes: readingTimeMinutes(p),
     }));
 
-  const hasFilterParams = Boolean(
+  const pageSize = 50;
+  const requested = Number(typeof sp.page === "string" ? sp.page : 1);
+  const page = Number.isSafeInteger(requested) && requested > 0 ? requested : 1;
+  const showCover = !(
+    sp.sort === "oldest" || sp.sort === "longest" ||
+    (page > 1 && visible.length > pageSize) ||
     (typeof sp.q === "string" && sp.q.trim()) ||
     (typeof sp.category === "string" && sp.category.trim()) ||
     (typeof sp.tag === "string" && sp.tag.trim())
@@ -141,7 +145,8 @@ export default async function BlogsPage({ searchParams }: Props) {
           ) : (
             <>
               {/* Asymmetric Editorial Cover: Lead Dispatch (8 cols) + Top 3 Briefings (4 cols) */}
-              {featured && !hasFilterParams && (
+              <div id="articles" className="scroll-mt-24" />
+              {featured && showCover && (
                 <EditorialCover featured={featured} briefings={briefings} />
               )}
 
@@ -150,7 +155,10 @@ export default async function BlogsPage({ searchParams }: Props) {
                 <div className="lg:col-span-8 min-w-0">
                   <Suspense fallback={<div className="glass-card p-8 text-center text-text-muted">Loading articles…</div>}>
                     <BlogExplorer
-                      posts={hasFilterParams ? visible : rest}
+                      posts={visible}
+                      pageSize={pageSize}
+                      requestedPage={page}
+                      coverCount={showCover ? 1 + briefings.length : 0}
                       categories={categories}
                       tags={tags}
                     />
