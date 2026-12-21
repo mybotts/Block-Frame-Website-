@@ -517,6 +517,21 @@
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+/* Native menus need opaque option colors, even over translucent form fields. */
+select.vf-input,
+select.blog-select {
+  color-scheme: dark;
+}
+.light select.vf-input,
+.light select.blog-select {
+  color-scheme: light;
+}
+select.vf-input option,
+select.blog-select option {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+}
+
 .vf-input::placeholder {
   color: var(--color-text-muted);
 }

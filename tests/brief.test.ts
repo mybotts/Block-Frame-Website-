@@ -29,7 +29,7 @@ test("every choice offered for a field is used as given", () => {
     deliverables: [briefChoices.deliverables[0], briefChoices.deliverables[1]],
     complexity: briefChoices.complexity[2],
     voiceover: briefChoices.voiceover[1],
-    deadline: briefChoices.deadline[0],
+    deadline: "Within 1 week",
     footage: briefChoices.footage[2],
   };
   const summary = buildBriefSummary(state);
@@ -42,6 +42,18 @@ test("every choice offered for a field is used as given", () => {
   assert.ok(direction.includes("rush slot"));
   assert.ok(direction.includes("Advanced work"));
   assert.ok(direction.includes("Vertical cutdowns are cut to 9:16"));
+});
+
+test("three-day requests keep the exact deadline and notes without promising delivery", () => {
+  assert.equal(briefChoices.deadline[0], "3 days or less");
+  assert.ok(briefChoices.deadline.includes("Within 1 week"));
+  const rush = { ...defaultBrief, deadline: briefChoices.deadline[0] };
+  const notes = "\nFinal files needed by noon on Friday.";
+  const summary = refreshSummary(buildBriefSummary(defaultBrief) + notes, defaultBrief, rush);
+  assert.ok(summary.includes("Deadline: 3 days or less"));
+  assert.ok(summary.includes("confirm availability"));
+  assert.ok(summary.endsWith(notes));
+  assert.equal(refreshSummary(summary, rush, defaultBrief), buildBriefSummary(defaultBrief) + notes);
 });
 
 test("no deliverables still writes a clear placeholder", () => {

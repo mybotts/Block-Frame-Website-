@@ -56,7 +56,7 @@ export const briefChoices = {
     "Human voiceover supplied by you",
     "Need help sourcing a voice",
   ],
-  deadline: ["Within 1 week", "2 to 4 weeks", "1 to 2 months", "Flexible"],
+  deadline: ["3 days or less", "Within 1 week", "2 to 4 weeks", "1 to 2 months", "Flexible"],
   footage: [
     "Footage is ready",
     "Partly shot",
@@ -91,7 +91,9 @@ export function recommendDirection(state: BriefState): string {
     direction +=
       " With no footage yet, we build from your product renders and brand assets, or write a shot list to shoot first.";
   }
-  if (state.deadline === "Within 1 week") {
+  if (state.deadline === "3 days or less") {
+    direction += " For a rush cut, include your exact deadline and what’s ready to edit. We’ll confirm availability with your quote.";
+  } else if (state.deadline === "Within 1 week") {
     direction += " A one week deadline is a rush slot; availability is confirmed with the quote.";
   }
   if (state.complexity.indexOf("Advanced") === 0) {
