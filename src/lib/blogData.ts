@@ -31,10 +31,13 @@ const cache: CacheShape = (g.__bflBlogCache ||= {
   full: new Map(),
 });
 
-/** Approved posts, newest first. Cached. Excludes the Videos category (has its own tab). */
-export async function getApprovedPosts(): Promise<BlogPost[]> {
+/**
+ * Approved posts, newest first. Cached for TTL_MS unless fresh is set.
+ * Excludes the Videos category (has its own tab).
+ */
+export async function getApprovedPosts(options: { fresh?: boolean } = {}): Promise<BlogPost[]> {
   const now = Date.now();
-  if (cache.list && now - cache.listAt < TTL_MS) return cache.list;
+  if (!options.fresh && cache.list && now - cache.listAt < TTL_MS) return cache.list;
   try {
     const rawPages = await queryPosts(APPROVED_FILTER);
     const posts = rawPages.map(notionPageToBlogPost).filter((p) => p.status === "approved");
@@ -58,7 +61,12 @@ export async function getApprovedPosts(): Promise<BlogPost[]> {
     return posts;
   } catch (err) {
     console.error("[blogData] Failed to query posts:", err);
-    return cache.list || [];
+    // A Notion hiccup must not look like "no posts": that turns every post URL
+    // into a 404 that ISR then caches for the whole revalidate window. List
+    // pages may keep showing a stale list, but with nothing cached we throw so
+    // the request fails loudly and is retried instead of cached.
+    if (cache.list) return cache.list;
+    throw err;
   }
 }
 
@@ -71,14 +79,23 @@ export async function getPostBySlug(slugOrId: string): Promise<BlogPost | null> 
   const cached = cache.full.get(slugOrId);
   if (cached && now - cached.at < TTL_MS) return cached.post;
 
-  const posts = await getApprovedPosts();
+  const findTarget = (posts: BlogPost[]) =>
+    // 1) slug match
+    posts.find((p) => postPath(p.title, p.id) === `/blog/${slugOrId}`) ||
+    // 2) legacy UUID match (also covers non-UUID ids used by static fallback data)
+    posts.find((p) => p.id === slugOrId) ||
+    null;
 
-  // 1) slug match
-  const match = posts.find((p) => postPath(p.title, p.id) === `/blog/${slugOrId}`);
-  // 2) legacy UUID match (also covers non-UUID ids used by static fallback data)
-  const byId = match ? null : posts.find((p) => p.id === slugOrId);
+  const listAtBefore = cache.listAt;
+  let target = findTarget(await getApprovedPosts());
 
-  const target = match || byId;
+  // If that search used the in-process cached list (it was not refetched in this
+  // call), a post approved in the last few minutes may be missing from it. A
+  // post page that answers 404 is cached by ISR for the whole revalidate window
+  // (a day), so before calling a slug missing, ask Notion once more, fresh.
+  if (!target && listAtBefore !== 0 && cache.listAt === listAtBefore) {
+    target = findTarget(await getApprovedPosts({ fresh: true }));
+  }
 
   if (!target) {
     // Cache negative lookups briefly to blunt repeated 404 probing.
