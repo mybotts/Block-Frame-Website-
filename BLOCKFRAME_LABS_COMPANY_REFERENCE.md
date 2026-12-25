@@ -66,6 +66,9 @@ The December 20 website upgrades are in main at 4fdc316. The follow-up changes b
 ## 3. Core Offer: Video Lanes, Work & Products
 
 ### A. Four Video Editing Lanes (`src/lib/work.ts`)
+
+The homepage and /work lead with Tally, Ostium and RIFT, followed by Agentbus, Vela and Plink. All six also appear on /motion-design. The full archive remains available.
+
 1. **Long-form (`long-form`):** YouTube episodes, podcasts, webinars, walkthroughs -> chaptered cut with b-roll, graphics, captions, and clean master. *(Public samples stay private; private links shared on request.)*
 2. **Short-form (`short-form`):** Shorts, Reels, TikTok -> hook in first second, mute-readable captions, retention pacing. Public client cuts under `public/work/clips/`: *"Am I a Narcissist?"* (`0:28`), *"Organizing Is Not Decluttering"* (`0:45`).
 3. **Ads (`ads`):** DTC ads and product launch films built for testing -> one idea per cut with hook & length variations. Labelled spec cuts under `public/work/ads/` (*"AI-generated visuals"*): *"Skincare ad, hook A: Mirror"* (`0:28`), *"Skincare ad, hook C: Bottle sunbeam"* (`0:28`).

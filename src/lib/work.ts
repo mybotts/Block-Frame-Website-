@@ -61,6 +61,66 @@ export const laneName = (id: WorkLane): string =>
 
 export const workItems: WorkItem[] = [
   {
+    id: "motion-tally",
+    title: "Tally, Two Briefs",
+    lane: "motion-graphics",
+    kind: "spec",
+    src: "/work/motion/tally.mp4",
+    poster: "/work/posters/tally.jpg",
+    aspect: "16:9",
+    duration: "0:50",
+  },
+  {
+    id: "motion-ostium",
+    title: "Ostium, Gateway",
+    lane: "motion-graphics",
+    kind: "spec",
+    src: "/work/motion/ostium.mp4",
+    poster: "/work/posters/ostium.jpg",
+    aspect: "16:9",
+    duration: "0:48",
+  },
+  {
+    id: "motion-rift",
+    title: "RIFT, Carry the Bass",
+    lane: "motion-graphics",
+    kind: "spec",
+    src: "/work/motion/rift.mp4",
+    poster: "/work/posters/rift.jpg",
+    aspect: "16:9",
+    duration: "0:24",
+  },
+  {
+    id: "motion-agentbus",
+    title: "Agentbus, launch film",
+    lane: "motion-graphics",
+    kind: "spec",
+    src: "/work/motion/agentbus.mp4",
+    poster: "/work/posters/agentbus.jpg",
+    aspect: "16:9",
+    duration: "0:52",
+  },
+  {
+    id: "motion-vela",
+    title: "Vela, voice reminders",
+    lane: "motion-graphics",
+    kind: "spec",
+    src: "/work/motion/vela.mp4",
+    poster: "/work/posters/vela.jpg",
+    aspect: "16:9",
+    duration: "0:13",
+  },
+  {
+    id: "motion-plink",
+    title: "Plink, Give Your Brand a Sound",
+    lane: "motion-graphics",
+    kind: "spec",
+    src: "/work/motion/plink.mp4",
+    poster: "/work/posters/plink.jpg",
+    aspect: "16:9",
+    duration: "0:50",
+  },
+  {
     id: "clip-narcissist",
     title: "Am I a Narcissist?",
     lane: "short-form",
@@ -184,26 +244,8 @@ export const workItems: WorkItem[] = [
   },
 ];
 
-/** At most six samples per lane, everywhere they are listed. */
-export const MAX_PER_LANE = 6;
+export const itemsByLane = (lane: WorkLane): WorkItem[] =>
+  workItems.filter((item) => item.lane === lane);
 
-export const itemsByLane = (lane: WorkLane, limit: number = MAX_PER_LANE): WorkItem[] =>
-  workItems.filter((item) => item.lane === lane).slice(0, limit);
-
-/** One entry per lane, capped, for the homepage proof grid. */
-export const homeItems: WorkItem[] = lanes.flatMap((lane) => itemsByLane(lane.id));
-
-/**
- * Up to three items for the 3D hero stage: one from each lane that has a
- * public sample, with a horizontal master in the middle so the arc stays
- * balanced. Long-form has no public sample, so it never appears here.
- */
-export const stageItems: WorkItem[] = (() => {
-  const picks = lanes
-    .map((lane) => itemsByLane(lane.id)[0])
-    .filter((item): item is WorkItem => item !== undefined)
-    .slice(0, 3);
-  const wide = picks.filter((item) => item.aspect === "16:9");
-  const tall = picks.filter((item) => item.aspect === "9:16");
-  return wide.length === 1 && tall.length === 2 ? [tall[0], wide[0], tall[1]] : picks;
-})();
+export const homeItems = workItems;
+export const stageItems = homeItems.slice(0, 3);

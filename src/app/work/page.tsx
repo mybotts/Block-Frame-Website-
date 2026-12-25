@@ -6,6 +6,8 @@ import WorkCard from "@/components/WorkCard";
 import Reveal, { SplitText } from "@/components/Reveal";
 import { itemsByLane, lanes, workItems } from "@/lib/work";
 
+const portfolioLanes = [...lanes].sort((a, b) => Number(b.id === "motion-graphics") - Number(a.id === "motion-graphics"));
+
 export const metadata: Metadata = {
   title: "Work",
   description:
@@ -79,7 +81,7 @@ export default function WorkPage() {
           </Reveal>
           <Reveal delay={180}>
             <nav aria-label="Lanes" className="mt-8 flex flex-wrap gap-3">
-              {lanes.map((lane) => (
+              {portfolioLanes.map((lane) => (
                 <a key={lane.id} href={"#" + lane.id} className="vf-chip">
                   {lane.name}
                 </a>
@@ -93,7 +95,7 @@ export default function WorkPage() {
           </Reveal>
         </header>
 
-        {lanes.map((lane) => {
+        {portfolioLanes.map((lane) => {
           const items = itemsByLane(lane.id);
           return (
             <section

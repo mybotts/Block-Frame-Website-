@@ -64,7 +64,7 @@ export default function WorkCard({
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             poster={item.poster}
             aria-hidden="true"
             tabIndex={-1}

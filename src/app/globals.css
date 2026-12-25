@@ -1312,6 +1312,7 @@ select.blog-select option {
 }
 
 .work-tile-video.is-wide {
+  aspect-ratio: 16 / 9;
   position: relative;
   object-fit: contain;
   background: transparent;

@@ -21,14 +21,14 @@ export const motionCategories: MotionCategory[] = [
     name: "Product launches",
     text: "Launch films that put the product on screen in the first two seconds: the hero shot, the benefit, the call to action, sized for the site, the launch page and the feed.",
     ctaLabel: "Quote a product launch",
-    itemIds: ["motion-kiln", "motion-tokenpocket"],
+    itemIds: ["motion-tally", "motion-ostium", "motion-rift", "motion-agentbus", "motion-vela", "motion-tokenpocket"],
   },
   {
     id: "brand-films",
     name: "Brand films",
     text: "A brand story in motion, built from your assets, type and palette. Calm, deliberate and finished to the same standard as the product films.",
     ctaLabel: "Quote a brand film",
-    itemIds: ["motion-loonen"],
+    itemIds: ["motion-plink", "motion-loonen", "motion-kiln"],
   },
   {
     id: "kinetic-type",
