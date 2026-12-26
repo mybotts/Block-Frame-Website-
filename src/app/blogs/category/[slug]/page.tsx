@@ -35,15 +35,24 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const name = categoryName(slug);
+  // AI News earns the most search impressions on the site and almost no
+  // clicks with a generic title, so it gets one naming the actual topics.
+  const isAiNews = slug === "ai-news";
+  const title = isAiNews
+    ? "AI News That Matters: Model Releases, Agents and Tools"
+    : `${name} Articles`;
+  const description = isAiNews
+    ? "Daily AI news with a builder's take: new model releases like GLM, Claude and GPT updates, agent tools, and what each launch means for people shipping with AI. No hype rewrites."
+    : `Practical ${name.toLowerCase()} articles on AI systems, automation, and web engineering from the BlockFrame Labs blog.`;
   return {
-    title: `${name} Articles`,
-    description: `Practical ${name.toLowerCase()} articles on AI systems, automation, and web engineering from the BlockFrame Labs blog.`,
+    title,
+    description,
     alternates: {
       canonical: `${BASE_URL}/blogs/category/${slug}`,
     },
     openGraph: {
-      title: `${name} Articles | BlockFrame Labs`,
-      description: `Practical ${name.toLowerCase()} articles on AI systems, automation, and web engineering.`,
+      title: `${title} | BlockFrame Labs`,
+      description,
       url: `${BASE_URL}/blogs/category/${slug}`,
       siteName: "BlockFrame Labs",
       images: [
