@@ -5,14 +5,14 @@ import BriefBuilder from "@/components/BriefBuilder";
 import Reveal, { SplitText } from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Brief builder",
+  title: "Video Editing Brief and Quote",
   description:
-    "Build a scope summary for your video in a minute: type, length, deliverables, complexity, voiceover, deadline and footage. No price is guessed; send it as a quote request.",
+    "Build your video editing brief in a minute and send it as a quote request. Short-form, ads, long-form and motion graphics, scoped by type, length and deadline, with turnaround from 24 hours.",
   alternates: {
     canonical: "https://www.blockframe.cloud/brief",
   },
   openGraph: {
-    title: "Brief builder | BlockFrame Labs",
+    title: "Video Editing Brief and Quote | BlockFrame Labs",
     description:
       "Pick a few choices and get an editable scope summary, a direction and examples that fit, ready to send as a quote request.",
     url: "https://www.blockframe.cloud/brief",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brief builder | BlockFrame Labs",
+    title: "Video Editing Brief and Quote | BlockFrame Labs",
     description:
       "Pick a few choices and get an editable scope summary, a direction and examples that fit, ready to send as a quote request.",
     images: ["/images/og-preview.png"],
