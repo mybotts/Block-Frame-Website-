@@ -32,6 +32,23 @@ const nextConfig: NextConfig = {
         destination: "/blog/model-routing-is-a-pricing-decision-wearing-a-classifier",
         permanent: true,
       },
+      // Guide slugs are truncated at 80 characters when generated, but
+      // links built from full titles still arrive and 404 (75 hits in the
+      // Dec 19 to 25 week). Send them to the live truncated slugs.
+      {
+        source:
+          "/blog/build-a-python-agent-with-real-tools-then-feed-it-live-weather-from-your-own-mcp-server",
+        destination:
+          "/blog/build-a-python-agent-with-real-tools-then-feed-it-live-weather-from-your-own-mcp",
+        permanent: true,
+      },
+      {
+        source:
+          "/blog/build-a-24-7-ai-voice-agent-that-answers-your-phone-and-books-meetings-the-booking-breaks-on-one-setting",
+        destination:
+          "/blog/build-a-247-ai-voice-agent-that-answers-your-phone-and-books-meetings-the-bookin",
+        permanent: true,
+      },
     ];
   },
   images: {
