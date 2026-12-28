@@ -42,7 +42,7 @@ function extractYouTubeId(url: string): string | null {
   return null;
 }
 
-function ArticleNewsletterCard() {
+function ArticleNewsletterCard({ postSlug, category }: { postSlug?: string; category?: string }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [msg, setMsg] = useState("");
@@ -55,7 +55,7 @@ function ArticleNewsletterCard() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, postSlug, category }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -285,7 +285,7 @@ export default function PostArticle({
                       </nav>
                     )}
 
-                    <ArticleNewsletterCard />
+                    <ArticleNewsletterCard postSlug={canonicalPath.replace(/^\/blog\//, "")} category={post.category} />
                   </div>
                 </aside>
 
@@ -299,7 +299,7 @@ export default function PostArticle({
 
                   {/* Mobile Newsletter box at the end of article */}
                   <div className="xl:hidden mt-10">
-                    <ArticleNewsletterCard />
+                    <ArticleNewsletterCard postSlug={canonicalPath.replace(/^\/blog\//, "")} category={post.category} />
                   </div>
                 </div>
               </div>
