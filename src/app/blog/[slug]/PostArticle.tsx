@@ -167,6 +167,14 @@ export default function PostArticle({
 
   const minutes = readingTimeMinutes(post);
 
+  // Video-related posts send readers to the brief and quote page, the buyer
+  // page. Everything else keeps the Blog OS pitch.
+  const isVideoPost =
+    post.category === "Videos" ||
+    /\b(video|short-form|shorts|reels?|motion graphics|video editing|ugc|clips?)\b/i.test(
+      `${post.title} ${post.excerpt || ""}`
+    );
+
   return (
     <>
       <Navigation />
@@ -328,15 +336,16 @@ export default function PostArticle({
               <section className="mt-8 glass-card p-6 md:p-8" aria-label="Work with BlockFrame Labs">
                 <p className="text-sm uppercase tracking-wider text-text-muted mb-2">Work with us</p>
                 <p className="text-lg text-text-primary mb-4">
-                  This blog runs itself. Our Blog OS publishes daily from Notion with zero manual edits, and we build
-                  the same system for clients.
+                  {isVideoPost
+                    ? "Need a video cut like this? Build your brief in a minute and send it as a quote request. Short-form, ads, long-form and motion graphics, scoped by type, length and deadline."
+                    : "This blog runs itself. Our Blog OS publishes daily from Notion with zero manual edits, and we build the same system for clients."}
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
-                    href="/marketplace/products/blog-os-automated-notion-cms"
+                    href={isVideoPost ? "/brief" : "/marketplace/products/blog-os-automated-notion-cms"}
                     className="rounded px-5 py-2.5 bg-accent/15 text-accent-light hover:bg-accent/25 transition"
                   >
-                    See Blog OS
+                    {isVideoPost ? "Build your brief" : "See Blog OS"}
                   </Link>
                   <Link
                     href="/#contact"
