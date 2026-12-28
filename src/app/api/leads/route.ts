@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Client } from '@notionhq/client'
+import { sendLeadPing } from '@/lib/leadPing'
 
 const notion = new Client({
   auth: process.env.NOTION_TOKEN,
@@ -41,7 +42,7 @@ export async function POST(req: NextRequest) {
     // Rate limiting: simple in-memory check (resets on deploy)
     // For production, use a proper rate limiter like upstash/ratelimit
 
-    const properties: Record<string, any> = {
+    const properties: NonNullable<Parameters<typeof notion.pages.create>[0]['properties']> = {
       Name: {
         title: [{ type: 'text', text: { content: sanitize(name) } }],
       },
@@ -72,6 +73,15 @@ export async function POST(req: NextRequest) {
       parent: { database_id: LEADS_DB_ID },
       properties,
     })
+
+    // Best-effort ping so a new quote does not sit unseen in Notion. The ping
+    // carries no lead details, and any failure is logged without affecting the
+    // response to the visitor.
+    try {
+      await sendLeadPing()
+    } catch (pingError) {
+      console.error('Lead ping error:', pingError)
+    }
 
     return NextResponse.json({ ok: true })
   } catch (error) {
