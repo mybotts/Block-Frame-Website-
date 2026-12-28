@@ -40,7 +40,7 @@ function clientIp(req: NextRequest): string {
   )
 }
 
-async function addToKit(email: string): Promise<void> {
+async function addToKit(email: string, category?: string): Promise<void> {
   if (!KIT_API_KEY) return
 
   const headers = {
@@ -58,18 +58,63 @@ async function addToKit(email: string): Promise<void> {
     throw new Error(`Kit create responded ${created.status}`)
   }
 
-  if (!KIT_FORM_ID) return
+  if (KIT_FORM_ID) {
 
-  // Kit only adds an existing subscriber to a form, so this comes second.
-  const added = await fetch(`https://api.kit.com/v4/forms/${KIT_FORM_ID}/subscribers`, {
+    // Kit only adds an existing subscriber to a form, so this comes second.
+    const added = await fetch(`https://api.kit.com/v4/forms/${KIT_FORM_ID}/subscribers`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ email_address: email }),
+    })
+
+    if (!added.ok) {
+      throw new Error(`Kit form add responded ${added.status}`)
+    }
+  }
+
+  if (category) {
+    await tagInKit(email, category, headers)
+  }
+}
+
+// Tag the subscriber with the blog category they signed up from, so the list
+// shows which topics bring emails. Kit tags are addressed by numeric id, so
+// find the tag by name first and create it when missing. Any failure here is
+// logged by the caller and never fails the signup.
+async function tagInKit(
+  email: string,
+  category: string,
+  headers: Record<string, string>
+): Promise<void> {
+  const tagName = `blog-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+
+  const listed = await fetch('https://api.kit.com/v4/tags', { headers })
+  if (!listed.ok) throw new Error(`Kit tag list responded ${listed.status}`)
+  const listBody = await listed.json().catch(() => ({}))
+  const tags: Array<{ id: number; name: string }> = Array.isArray(listBody.tags)
+    ? listBody.tags
+    : []
+  let tagId = tags.find((t) => t.name?.toLowerCase() === tagName)?.id
+
+  if (!tagId) {
+    const created = await fetch('https://api.kit.com/v4/tags', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ name: tagName }),
+    })
+    if (!created.ok) throw new Error(`Kit tag create responded ${created.status}`)
+    const createBody = await created.json().catch(() => ({}))
+    tagId = createBody.tag?.id ?? createBody.id
+  }
+
+  if (!tagId) throw new Error('Kit tag id missing')
+
+  const tagged = await fetch(`https://api.kit.com/v4/tags/${tagId}/subscribers`, {
     method: 'POST',
     headers,
     body: JSON.stringify({ email_address: email }),
   })
-
-  if (!added.ok) {
-    throw new Error(`Kit form add responded ${added.status}`)
-  }
+  if (!tagged.ok) throw new Error(`Kit tag add responded ${tagged.status}`)
 }
 
 export async function POST(req: NextRequest) {
@@ -95,7 +140,18 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json()
-    const { email, _hp } = body
+    const { email, _hp, postSlug, category } = body
+
+    // Optional attribution from the post page form. Untrusted input: keep
+    // only short plain strings, drop anything else.
+    const cleanSlug =
+      typeof postSlug === 'string' && /^[a-z0-9-]+$/.test(postSlug.trim())
+        ? postSlug.trim().slice(0, 120)
+        : undefined
+    const cleanCategory =
+      typeof category === 'string' && /^[A-Za-z0-9 ]+$/.test(category.trim())
+        ? category.trim().slice(0, 40)
+        : undefined
 
     // Server-side honeypot check: silently accept so bots learn nothing.
     if (_hp) {
@@ -138,7 +194,7 @@ export async function POST(req: NextRequest) {
           },
           'Project description': {
             rich_text: [
-              { type: 'text', text: { content: `Blog newsletter signup on ${today}` } },
+              { type: 'text', text: { content: `Blog newsletter signup on ${today}${cleanSlug ? ` from /blog/${cleanSlug}` : ''}${cleanCategory ? ` (${cleanCategory})` : ''}` } },
             ],
           },
           Date: { date: { start: today } },
@@ -149,7 +205,7 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-      await addToKit(cleanEmail)
+      await addToKit(cleanEmail, cleanCategory)
     } catch (error) {
       console.error('Kit subscriber sync failed:', error)
     }
