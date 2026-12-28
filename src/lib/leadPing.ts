@@ -73,7 +73,13 @@ export async function sendLeadPing(
   try {
     const res = await doFetch(FORMSUBMIT_ENDPOINT + encodeURIComponent(to[0]), {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        // FormSubmit refuses requests that do not look like they come from a web page.
+        Origin: "https://www.blockframe.cloud",
+        Referer: "https://www.blockframe.cloud/",
+      },
       body: JSON.stringify({
         _subject: LEAD_PING_SUBJECT,
         _template: "basic",
