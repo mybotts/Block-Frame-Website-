@@ -171,7 +171,7 @@ export default function PostArticle({
   // page. Everything else keeps the Blog OS pitch.
   const isVideoPost =
     post.category === "Videos" ||
-    /\b(video|short-form|shorts|reels?|motion graphics|video editing|ugc|clips?)\b/i.test(
+    /\b(video|short-form|shorts?|reels?|motion|video editing|ugc|clips?)\b/i.test(
       `${post.title} ${post.excerpt || ""}`
     );
 
