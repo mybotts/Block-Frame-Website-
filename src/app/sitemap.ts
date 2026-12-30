@@ -26,15 +26,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/videos",
     "/marketplace/products",
     "/contact",
-    "/ai-news",
-    "/guides",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString().split("T")[0],
     changeFrequency:
       route === "" || route === "/portfolio"
         ? ("daily" as const)
-        : route === "/blogs" || route === "/ai-news"
+        : route === "/blogs"
           ? ("daily" as const)
           : ("weekly" as const),
     priority:
@@ -46,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             ? 0.85
             : route === "/portfolio"
             ? 0.9
-          : route === "/blogs" || route === "/ai-news"
+          : route === "/blogs"
             ? 0.8
             : 0.7,
   }));
