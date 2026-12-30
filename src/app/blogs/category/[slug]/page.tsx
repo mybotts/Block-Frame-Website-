@@ -38,12 +38,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // AI News earns the most search impressions on the site and almost no
   // clicks with a generic title, so it gets one naming the actual topics.
   const isAiNews = slug === "ai-news";
+  // Guides is the best human category on the site, so it gets a title
+  // naming the actual builds instead of the generic pattern.
+  const isGuides = slug === "guides";
   const title = isAiNews
     ? "AI News That Matters: Model Releases, Agents and Tools"
-    : `${name} Articles`;
+    : isGuides
+      ? "AI Agent Guides: Claude Code, MCP and Automation Builds"
+      : `${name} Articles`;
   const description = isAiNews
     ? "Daily AI news with a builder's take: new model releases like GLM, Claude and GPT updates, agent tools, and what each launch means for people shipping with AI. No hype rewrites."
-    : `Practical ${name.toLowerCase()} articles on AI systems, automation, and web engineering from the BlockFrame Labs blog.`;
+    : isGuides
+      ? "Step-by-step guides for building with Claude Code, MCP servers, LangChain and agent automation, tested on real projects and written from what actually broke."
+      : `Practical ${name.toLowerCase()} articles on AI systems, automation, and web engineering from the BlockFrame Labs blog.`;
   return {
     title,
     description,
