@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import IrisForm from "@/components/IrisForm";
+import IrisGate from "@/components/IrisGate";
 import Reveal, { SplitText } from "@/components/Reveal";
 
 export const metadata: Metadata = {
@@ -98,8 +98,8 @@ const tools = [
 
 const steps = [
   {
-    title: "Enter your email",
-    body: "We send one confirmation email. The download link is inside it.",
+    title: "Follow, share, enter your email",
+    body: "Follow @blockframelabs and share Iris on X, then enter your email. The confirmation email carries the download link.",
   },
   {
     title: "Unzip and install",
@@ -143,7 +143,7 @@ export default function IrisPage() {
             </header>
 
             <Reveal delay={90}>
-              <IrisForm />
+              <IrisGate />
             </Reveal>
           </div>
         </section>
