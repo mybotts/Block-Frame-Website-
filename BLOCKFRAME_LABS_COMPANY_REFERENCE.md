@@ -113,7 +113,7 @@ Interactive multi-disciplinary portfolio for **Sergeo Ndonwi** (`src/app/portfol
 | `/brief` | Brief builder | Local-rules scope summary, direction and examples; opens the quote form pre-filled |
 | `/work/case-studies` | Case briefs | Challenge, decisions, how it unfolds and delivered, for the four motion films |
 | `/contact` | Contact & FAQ | Direct email/Calendly, `QuoteForm`, `Faq` list, `FAQPage` JSON-LD |
-| `/marketplace/products` | Products & Skills | Expandable `Catalog.tsx` rows + filter chips (`marketplaceSkills` in `src/lib/catalog.ts`) |
+| `/marketplace/products` | Products & Skills | Expandable `Catalog.tsx` rows + filter chips (`marketplaceSkills` in `src/lib/catalog.ts`: Iris links to `/iris`, Limelight links to its Kit form `https://blockframe-labs.kit.com/e2b2ee0ad9/`) |
 | `/marketplace/products/[slug]` | Product Detail Pages | Individual landing pages for the 4 flagship systems |
 | `/portfolio` | Sergeo Portfolio | Interactive discipline showcase, credentials, tailored resume modal |
 | `/blogs` | Intelligence Hub | Lead dispatch, trending briefings, `BlogExplorer`, sticky `BlogSidebar` newsletter signup |
