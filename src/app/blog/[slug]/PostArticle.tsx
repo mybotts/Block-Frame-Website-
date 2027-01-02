@@ -167,13 +167,16 @@ export default function PostArticle({
 
   const minutes = readingTimeMinutes(post);
 
-  // Video-related posts send readers to the brief and quote page, the buyer
-  // page. Everything else keeps the Blog OS pitch.
+  // Video posts and operator posts (AI News, Educational) send readers to
+  // the brief and quote page, the buyer page. Guides keep the Blog OS pitch.
   const isVideoPost =
     post.category === "Videos" ||
     /\b(video|short-form|shorts?|reels?|motion|video editing|ugc|clips?)\b/i.test(
       `${post.title} ${post.excerpt || ""}`
     );
+  const isOperatorPost =
+    post.category === "AI News" || post.category === "Educational";
+  const showBrief = isVideoPost || isOperatorPost;
 
   return (
     <>
@@ -338,14 +341,16 @@ export default function PostArticle({
                 <p className="text-lg text-text-primary mb-4">
                   {isVideoPost
                     ? "Need a video cut like this? Build your brief in a minute and send it as a quote request. Short-form, ads, long-form and motion graphics, scoped by type, length and deadline."
-                    : "This blog runs itself. Our Blog OS publishes daily from Notion with zero manual edits, and we build the same system for clients."}
+                    : isOperatorPost
+                      ? "Running agents in production? Build your brief in a minute and send it as a quote request. Audits, builds and fixes, scoped by what you run and what is breaking."
+                      : "This blog runs itself. Our Blog OS publishes daily from Notion with zero manual edits, and we build the same system for clients."}
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
-                    href={isVideoPost ? "/brief" : "/marketplace/products/blog-os-automated-notion-cms"}
+                    href={showBrief ? "/brief" : "/marketplace/products/blog-os-automated-notion-cms"}
                     className="rounded px-5 py-2.5 bg-accent/15 text-accent-light hover:bg-accent/25 transition"
                   >
-                    {isVideoPost ? "Build your brief" : "See Blog OS"}
+                    {showBrief ? "Build your brief" : "See Blog OS"}
                   </Link>
                   <Link
                     href="/#contact"
